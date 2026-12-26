@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing Activity: C1 Review</title>
+  <style>
+:root {
+  --bg-page: #f5f7f5;
+  --bg-card: #ffffff;
+  --bg-header: #356852;
+  --bg-header-accent: #27513f;
+  --text-main: #1c2822;
+  --text-muted: #5c6e65;
+  --primary: #2d6a4f;
+  --primary-hover: #23543e;
+  --primary-soft: #eef6f1;
+  --primary-border: #c5dfd0;
+  --accent: #c86d3b;
+  --accent-hover: #ae592b;
+  --accent-soft: #fdf4ee;
+  --accent-border: #f0ccb5;
+  --secondary: #4e6359;
+  --secondary-hover: #3b4d44;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --success-border: #86efac;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --error-border: #fca5a5;
+  --border: #dce5df;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 14px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.main-container {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+header {
+  background: linear-gradient(125deg, #3a6f57 0%, #2b5944 68%, #9c5b36 100%);
+  color: #ffffff;
+  padding: 24px 28px;
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(39, 81, 63, 0.14);
+}
+
+header .level-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+header .subtitle {
+  margin: 0;
+  color: #e6f0eb;
+  font-size: 0.98rem;
+}
+
+.tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.listening-pane {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(19, 34, 27, 0.05);
+}
+
+.listening-pane h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+
+.listening-pane .instructions {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.questions-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 4px rgba(19, 34, 27, 0.05);
+}
+
+.question-block {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.question-block:last-of-type {
+  border-bottom: none;
+}
+
+.question-stem {
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.option-label:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.option-label input[type="radio"] {
+  margin-top: 3px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.model-review-box {
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.model-review-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  color: var(--primary);
+}
+
+.model-review-box p {
+  margin: 8px 0;
+}
+
+.gap-slot {
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  color: var(--accent-hover);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 8px 0;
+  font-size: 0.92rem;
+}
+
+.gap-slot.filled {
+  background: var(--primary-soft);
+  border-style: solid;
+  border-color: var(--primary-border);
+  color: var(--text-main);
+  font-weight: 400;
+}
+
+.reference-box {
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.reference-box h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.vocab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.chip.used {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.cat-col {
+  width: 28%;
+  font-weight: 700;
+  background: #f9fbf9;
+}
+
+.expr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eef3f0;
+}
+
+.expr-row:last-child {
+  border-bottom: none;
+}
+
+.inline-select {
+  display: inline-block;
+  min-width: 148px;
+  padding: 5px 28px 5px 10px;
+  border: 1px solid #8aa698;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: var(--text-main);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.inline-select:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.text-input,
+.textarea-input {
+  padding: 6px 10px;
+  border: 1px solid #c5d1ca;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--text-main);
+}
+
+.inline-select:focus,
+.text-input:focus,
+.textarea-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.14);
+}
+
+.text-input {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.textarea-input {
+  width: 100%;
+  min-height: 190px;
+  resize: vertical;
+}
+
+.guidelines-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.writing-editor {
+  margin-top: 14px;
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.counter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.wc-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-border);
+}
+
+.wc-status.ok {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+.wc-status.warn {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-check {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-check:hover {
+  background: var(--primary-hover);
+}
+
+.btn-reset {
+  background: var(--secondary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  background: var(--secondary-hover);
+}
+
+.score-badge {
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+
+.feedback-msg {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: none;
+}
+
+.feedback-msg.correct {
+  display: block;
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.feedback-msg.incorrect {
+  display: block;
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+}
+
+.post-activity-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-top: 18px;
+  box-shadow: 0 2px 6px rgba(19, 34, 27, 0.05);
+}
+
+.pill-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.post-title {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.discussion-questions {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.discussion-questions li {
+  margin-bottom: 8px;
+}
+
+.results-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(19, 34, 27, 0.05);
+}
+
+.results-card h2 {
+  margin: 0 0 6px;
+}
+
+.results-card .instructions {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.stat-box {
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.status-provisional {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-border);
+}
+
+.status-passed {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-failed {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+table.breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table.breakdown-table th,
+table.breakdown-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+  
+.chip {
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+}
+
+.chip:active {
+  cursor: grabbing;
+}
+
+.chip.selected-chip {
+  outline: 2px solid var(--primary);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.18);
+  transform: translateY(-1px);
+}
+
+.drop-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 132px;
+  min-height: 30px;
+  padding: 2px 10px;
+  border: 1.5px dashed #8aa698;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.drop-slot:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.drop-slot.drag-over {
+  border-style: solid;
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: scale(1.02);
+}
+
+.drop-slot.filled {
+  border-style: solid;
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+.drop-slot .clear-word {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.drop-slot .clear-word:hover {
+  color: var(--error-text);
+}
+
+  
+#panel-s2 .questions-container {
+  padding: 14px 18px;
+}
+
+#panel-s2 .reference-box {
+  position: sticky;
+  top: 8px;
+  z-index: 15;
+  background: #ffffff;
+  border: 1px solid var(--primary-border);
+  box-shadow: 0 3px 10px rgba(28, 40, 34, 0.08);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+#panel-s2 .reference-box h3 {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+}
+
+#panel-s2 .vocab-chips {
+  gap: 6px;
+}
+
+#panel-s2 .chip {
+  padding: 3px 9px;
+  font-size: 0.8rem;
+}
+
+#panel-s2 .data-table th,
+#panel-s2 .data-table td {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+#panel-s2 .expr-row {
+  padding: 3px 0;
+  gap: 6px;
+}
+
+#panel-s2 .drop-slot {
+  min-width: 112px;
+  min-height: 25px;
+  padding: 1px 8px;
+  font-size: 0.84rem;
+}
+
+#panel-s2 .feedback-msg {
+  margin-top: 2px;
+  padding: 3px 8px;
+  font-size: 0.82rem;
+}
+
+#panel-s2 .actions-bar {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+  
+.top-results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 4px rgba(19, 34, 27, 0.05);
+}
+
+.top-counter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.top-counter-item {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.top-counter-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.top-counter-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.top-results-link {
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.top-results-link:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+  
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.header-main {
+  flex: 1 1 340px;
+}
+
+.header-counter-card {
+  background: rgba(20, 38, 30, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 245px;
+  backdrop-filter: blur(4px);
+}
+
+.header-counter-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.header-counter-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e6f0eb;
+}
+
+.header-counter-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.header-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.header-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #f0ccb5;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+  
+.writing-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(240px, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+@media (max-width: 820px) {
+  .writing-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.writing-editor-pane {
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.writing-editor-pane label.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.vocab-checklist-pane {
+  position: sticky;
+  top: 12px;
+  background: #ffffff;
+  border: 1px solid var(--primary-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(28, 40, 34, 0.05);
+}
+
+.vocab-checklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.vocab-checklist-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.vocab-tick-counter {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  white-space: nowrap;
+}
+
+.vocab-checklist-sub {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.vocab-live-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 330px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.vocab-live-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: #f4f7f5;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  transition: all 0.14s ease;
+}
+
+.vocab-live-item .tick-icon {
+  font-weight: 800;
+  opacity: 0.35;
+}
+
+.vocab-live-item.checked {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+.vocab-live-item.checked .tick-icon {
+  opacity: 1;
+}
+
+.btn-download {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-download:hover {
+  background: var(--accent-hover);
+}
+
+  
+.btn-pdf {
+  background: #27513f;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.btn-pdf:hover {
+  background: #1d3f30;
+}
+.print-meta-strip {
+  display: none;
+}
+.receipt-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.receipt-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.receipt-summary-box {
+  background: #f9fbf9;
+  border: 1px solid var(--primary-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.receipt-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  .main-container {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .tabs-nav,
+  .header-actions-area,
+  .btn-pdf-download,
+  .actions-bar,
+  .btn-pdf,
+  .btn-download,
+  .btn-reset,
+  .btn-check,
+  .clear-word {
+    display: none !important;
+  }
+
+  .header-banner {
+    display: block !important;
+    margin: 0 0 12px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tab-panel {
+    display: block !important;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  #panel-s1 {
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+
+  /* Let long activity containers flow naturally across pages. */
+  .questions-container,
+  .results-card,
+  .tab-panel,
+  .writing-workspace,
+  .writing-editor-pane {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    overflow: visible !important;
+  }
+
+  .listening-pane,
+  .model-review-box,
+  .reference-box,
+  .question-block,
+  .option-label,
+  .data-table tr,
+  .breakdown-table tr,
+  .stat-box,
+  .student-receipt-box,
+  .receipt-summary-grid,
+  .receipt-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .listening-pane {
+    box-shadow: none !important;
+    margin-bottom: 10px !important;
+  }
+
+  .questions-container,
+  .results-card {
+    box-shadow: none !important;
+  }
+
+  h1, h2, h3, h4, .question-stem, .section-subhead {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .writing-workspace {
+    display: block !important;
+    margin-top: 12px !important;
+  }
+
+  .writing-editor-pane,
+  .vocab-checklist-pane,
+  .vocab-live-list {
+    display: block !important;
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .vocab-checklist-pane {
+    margin-top: 14px !important;
+  }
+
+  .textarea-input,
+  .text-input {
+    display: none !important;
+  }
+
+  .print-writing-answer {
+    display: block !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 24px;
+    padding: 9px 11px;
+    margin: 4px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .print-meta-strip {
+    display: block !important;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .student-field-group input {
+    display: none !important;
+  }
+}
+
+  
+        /* Student Submission Receipt Card (Reference Style) */
+        .student-receipt-box {
+            margin-top: 24px;
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+        .student-receipt-box h4 {
+            margin: 0 0 14px 0;
+            color: var(--ink, #1f2933);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+        .student-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .student-field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink, #1f2933);
+            margin-bottom: 6px;
+        }
+        .student-field-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink, #1f2933);
+            background: #FFFFFF;
+        }
+        .receipt-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px 18px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+        }
+        .receipt-item span {
+            color: var(--muted, #52606d);
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .receipt-item strong {
+            color: var(--ink, #1f2933);
+            font-size: 0.95rem;
+        }
+
+</style>
+</head>
+<body>
+  <main class="main-container">
+    <div class="header-banner" style="background:linear-gradient(135deg,#164e43 0%,#1b6b5a 60%,#9c5b36 100%);color:#fff;padding:24px 28px;border-radius:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;box-shadow:0 4px 14px rgba(22,78,67,0.16);">
+      <div class="header-title-area">
+        <span class="level-badge" style="background:rgba(255,255,255,0.18);color:#fff;font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;display:inline-block;">LEVEL C1 ADVANCED &bull; WRITING BANK</span>
+        <h1 style="margin:6px 0 4px 0;font-size:1.7rem;font-weight:800;letter-spacing:-0.4px;">Writing Activity: C1 Review</h1>
+        <div style="margin-top:4px;font-size:0.95rem;font-weight:700;color:#E2E8F0;">Blanca Climent Dom&iacute;nguez</div>
+      </div>
+      <div class="header-actions-area" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete workshop and results as a styled PDF" style="background:linear-gradient(135deg,#c86d3b 0%,#ae592b 100%);color:#fff;border:1px solid rgba(255,255,255,0.28);padding:12px 18px;border-radius:12px;font-size:0.9rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,0.18);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;flex-shrink:0;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+        <div class="score-banner-card" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:12px;padding:14px 20px;min-width:260px;">
+          <div class="score-banner-title" style="font-size:0.85rem;color:#E6F2EF;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;gap:12px;">
+            <span>Writing Average:</span>
+            <strong id="header-average-text">0.0 / 10 (Provisional)</strong>
+          </div>
+          <div class="progress-bar-bg" style="background:rgba(255,255,255,0.22);height:8px;border-radius:4px;overflow:hidden;">
+            <div class="progress-bar-fill" id="header-progress-bar" style="background:linear-gradient(90deg,#ffd166 0%,#86efac 100%);height:100%;width:0%;transition:width 0.4s ease;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+        <nav class="tabs-nav" role="tablist" aria-label="Writing Activity Sections">
+      <button type="button" class="tab-btn active" data-tab="panel-s1" role="tab" aria-selected="true">1. Example</button>
+      <button type="button" class="tab-btn" data-tab="panel-s2" role="tab" aria-selected="false">2. Useful Language</button>
+      <button type="button" class="tab-btn" data-tab="panel-s3" role="tab" aria-selected="false">3. Writing Task</button>
+      <button type="button" class="tab-btn" data-tab="panel-results" role="tab" aria-selected="false"><span style="display:inline-flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Results Panel</span></span></button>
+    </nav>
+
+    <!-- TAB 1: EXAMPLE -->
+    <section id="panel-s1" class="tab-panel active" role="tabpanel">
+      <div class="print-meta-strip" id="print-meta-strip"><strong>Submission Receipt:</strong> <span id="receipt-student-display">Student: —</span> &bull; <span id="receipt-group-display">Group: —</span> &bull; <span id="receipt-date-display">Exported: —</span></div>
+      <div class="listening-pane">
+        <h2>1. Example</h2>
+        <p class="instructions">Read the model review below. Observe how the writer balances praise with constructive critique in a semi-formal register. Note that the introduction and conclusion have been removed ([GAP 1] and [GAP 2]). You will choose the most appropriate options in the task below.</p>
+      </div>
+
+      <div class="questions-container" id="q-container-s1">
+        <div class="model-review-box">
+          <h3>An Unforgettable Spectacle: Synthesising Spectacle and Substance</h3>
+          <div class="gap-slot" id="preview-gap1">[GAP 1: INTRODUCTION]</div>
+          <p>From the moment the conductor raised her baton, the sheer sonic power of the orchestra captivated the packed venue. What set this performance apart was the seamless integration of visual projections that dynamically responded to every crescendo. The acoustics were crisp, ensuring that even string solos resonated throughout the hall. Furthermore, the performers' stage presence fostered an electric atmosphere, effortlessly bridging the gap between classical tradition and contemporary entertainment.</p>
+          <p>That is not to say the evening was entirely flawless. A main shortcoming was the logistical management during intermission; overcrowded concourses and long queues for refreshments somewhat dampened the audience experience. Additionally, the second act felt slightly derivative, relying rather heavily on familiar pop arrangements.</p>
+          <div class="gap-slot" id="preview-gap2">[GAP 2: CONCLUSION]</div>
+        </div>
+
+        <p style="font-weight: 600; margin: 0 0 10px;">Read the three introductory options below and select the most appropriate introductory option for GAP 1 and conclusion for GAP 2. Why are they more suitable than the others?</p>
+
+        <div class="question-block">
+          <div class="question-stem">Introductory Paragraph Options (GAP 1):</div>
+          <div class="options-group">
+            <label class="option-label">
+              <input type="radio" name="s1_gap1" value="Option 1" />
+              <span><strong>Option 1:</strong> Attending <em>Neon Symphony</em> at the Grand Arena last Friday, expectations were admittedly high given the media hype surrounding this fusion of classical orchestra and modern light projection. For the most part, this ambitious production unquestionably delivered on its promises.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s1_gap1" value="Option 2" />
+              <span><strong>Option 2:</strong> I went to see <em>Neon Symphony</em> last Friday because my friends said it was awesome. I really love concerts so I bought a ticket online right away. In this review, I am going to tell you all about the good points and bad points of the show.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s1_gap1" value="Option 3" />
+              <span><strong>Option 3:</strong> Is classical music dead in the twenty-first century? While traditionalists might argue that orchestral performances have lost their appeal, modern digital innovations are radically reshaping how live music is consumed by modern audiences.</span>
+            </label>
+          </div>
+          <div class="feedback-msg" id="fb-s1-1"></div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-stem">Concluding Paragraph Options (GAP 2):</div>
+          <div class="options-group">
+            <label class="option-label">
+              <input type="radio" name="s1_gap2" value="Option 1" />
+              <span><strong>Option 1:</strong> In short, the concert was okay but the queues were too long. If you don't mind waiting for a drink, you should probably go and see it if you have nothing better to do on Friday evening.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s1_gap2" value="Option 2" />
+              <span><strong>Option 2:</strong> All things considered, <em>Neon Symphony</em> is a triumphant, visually arresting production that manages to captivate both seasoned concertgoers and novices alike. Despite minor operational hiccups, I would not hesitate to recommend this remarkable show to anyone seeking an uplifting night out.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s1_gap2" value="Option 3" />
+              <span><strong>Option 3:</strong> To conclude, performing arts are a vital part of urban culture. Governments ought to invest more heavily in local arenas and concert halls so that more citizens can access high-quality live music in the future.</span>
+            </label>
+          </div>
+          <div class="feedback-msg" id="fb-s1-2"></div>
+        </div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn-check" id="check-s1">Check Answers</button>
+          <button type="button" class="btn-reset" id="reset-s1">Try Again</button>
+          <span class="score-badge" id="score-s1">Task Score: — / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: USEFUL LANGUAGE -->
+    <section id="panel-s2" class="tab-panel" role="tabpanel">
+      <div class="listening-pane">
+        <h2>2. Useful Language</h2>
+        <p class="instructions">Complete the expressions in the table using the target words from the word box below. Each word is used only once.</p>
+      </div>
+
+      <div class="questions-container" id="q-container-s2">
+        <div class="reference-box">
+          <h3>Target Words</h3>
+          <div class="vocab-chips" id="s2-word-chips">
+            <span class="chip" data-word="flawless">flawless</span>
+            <span class="chip" data-word="verdict">verdict</span>
+            <span class="chip" data-word="scene">scene</span>
+            <span class="chip" data-word="drawbacks">drawbacks</span>
+            <span class="chip" data-word="recommend">recommend</span>
+            <span class="chip" data-word="atmosphere">atmosphere</span>
+            <span class="chip" data-word="short">short</span>
+            <span class="chip" data-word="hype">hype</span>
+            <span class="chip" data-word="praise">praise</span>
+            <span class="chip" data-word="perspective">perspective</span>
+            <span class="chip" data-word="hesitate">hesitate</span>
+            <span class="chip" data-word="bar">bar</span>
+            <span class="chip" data-word="captures">captures</span>
+            <span class="chip" data-word="flaw">flaw</span>
+            <span class="chip" data-word="standout">standout</span>
+            <span class="chip" data-word="shortcoming">shortcoming</span>
+            <span class="chip" data-word="apart">apart</span>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Category &amp; Functional Focus</th>
+              <th>C1 Review Expressions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cat-col">Setting the scene &amp; Context</td>
+              <td>
+                <div class="expr-row" data-q="1">
+                  <span>&bull; To set the <strong>(1)</strong> <span class="drop-slot s2-drop" data-gap="1" role="button" tabindex="0" aria-label="Gap 1 drop zone"><span class="slot-placeholder">drop word</span></span>, the performance took place at...</span>
+                  <span class="feedback-msg" id="fb-s2-1"></span>
+                </div>
+                <div class="expr-row" data-q="2">
+                  <span>&bull; From a broader <strong>(2)</strong> <span class="drop-slot s2-drop" data-gap="2" role="button" tabindex="0" aria-label="Gap 2 drop zone"><span class="slot-placeholder">drop word</span></span>, the venue offered a remarkable backdrop.</span>
+                  <span class="feedback-msg" id="fb-s2-2"></span>
+                </div>
+                <div class="expr-row" data-q="3">
+                  <span>&bull; The production <strong>(3)</strong> <span class="drop-slot s2-drop" data-gap="3" role="button" tabindex="0" aria-label="Gap 3 drop zone"><span class="slot-placeholder">drop word</span></span> the audience's imagination from the start.</span>
+                  <span class="feedback-msg" id="fb-s2-3"></span>
+                </div>
+                <div class="expr-row" data-q="4">
+                  <span>&bull; The electric <strong>(4)</strong> <span class="drop-slot s2-drop" data-gap="4" role="button" tabindex="0" aria-label="Gap 4 drop zone"><span class="slot-placeholder">drop word</span></span> made the night unforgettable.</span>
+                  <span class="feedback-msg" id="fb-s2-4"></span>
+                </div>
+                <div class="expr-row" data-q="17">
+                  <span>&bull; The opening act set the <strong>(17)</strong> <span class="drop-slot s2-drop" data-gap="17" role="button" tabindex="0" aria-label="Gap 17 drop zone"><span class="slot-placeholder">drop word</span></span> high for the rest of the evening.</span>
+                  <span class="feedback-msg" id="fb-s2-17"></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cat-col">Highlighting exceptional features</td>
+              <td>
+                <div class="expr-row" data-q="5">
+                  <span>&bull; A <strong>(5)</strong> <span class="drop-slot s2-drop" data-gap="5" role="button" tabindex="0" aria-label="Gap 5 drop zone"><span class="slot-placeholder">drop word</span></span> feature of the evening was the visual lighting design.</span>
+                  <span class="feedback-msg" id="fb-s2-5"></span>
+                </div>
+                <div class="expr-row" data-q="6">
+                  <span>&bull; The musical execution was virtually <strong>(6)</strong> <span class="drop-slot s2-drop" data-gap="6" role="button" tabindex="0" aria-label="Gap 6 drop zone"><span class="slot-placeholder">drop word</span></span> throughout.</span>
+                  <span class="feedback-msg" id="fb-s2-6"></span>
+                </div>
+                <div class="expr-row" data-q="7">
+                  <span>&bull; It easily lived up to the pre-show <strong>(7)</strong> <span class="drop-slot s2-drop" data-gap="7" role="button" tabindex="0" aria-label="Gap 7 drop zone"><span class="slot-placeholder">drop word</span></span>.</span>
+                  <span class="feedback-msg" id="fb-s2-7"></span>
+                </div>
+                <div class="expr-row" data-q="8">
+                  <span>&bull; What set this performance <strong>(8)</strong> <span class="drop-slot s2-drop" data-gap="8" role="button" tabindex="0" aria-label="Gap 8 drop zone"><span class="slot-placeholder">drop word</span></span> was the energy of the cast.</span>
+                  <span class="feedback-msg" id="fb-s2-8"></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cat-col">Critiquing flaws &amp; limitations</td>
+              <td>
+                <div class="expr-row" data-q="9">
+                  <span>&bull; The main <strong>(9)</strong> <span class="drop-slot s2-drop" data-gap="9" role="button" tabindex="0" aria-label="Gap 9 drop zone"><span class="slot-placeholder">drop word</span></span> of the show was its predictable second act.</span>
+                  <span class="feedback-msg" id="fb-s2-9"></span>
+                </div>
+                <div class="expr-row" data-q="10">
+                  <span>&bull; Despite its strengths, logistical <strong>(10)</strong> <span class="drop-slot s2-drop" data-gap="10" role="button" tabindex="0" aria-label="Gap 10 drop zone"><span class="slot-placeholder">drop word</span></span> included long venue queues.</span>
+                  <span class="feedback-msg" id="fb-s2-10"></span>
+                </div>
+                <div class="expr-row" data-q="11">
+                  <span>&bull; It fell <strong>(11)</strong> <span class="drop-slot s2-drop" data-gap="11" role="button" tabindex="0" aria-label="Gap 11 drop zone"><span class="slot-placeholder">drop word</span></span> of expectations in terms of sound balance.</span>
+                  <span class="feedback-msg" id="fb-s2-11"></span>
+                </div>
+                <div class="expr-row" data-q="12">
+                  <span>&bull; One minor <strong>(12)</strong> <span class="drop-slot s2-drop" data-gap="12" role="button" tabindex="0" aria-label="Gap 12 drop zone"><span class="slot-placeholder">drop word</span></span> was the rushed pacing near the end.</span>
+                  <span class="feedback-msg" id="fb-s2-12"></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cat-col">Formulating a recommendation</td>
+              <td>
+                <div class="expr-row" data-q="13">
+                  <span>&bull; My final <strong>(13)</strong> <span class="drop-slot s2-drop" data-gap="13" role="button" tabindex="0" aria-label="Gap 13 drop zone"><span class="slot-placeholder">drop word</span></span> is overwhelmingly positive.</span>
+                  <span class="feedback-msg" id="fb-s2-13"></span>
+                </div>
+                <div class="expr-row" data-q="14">
+                  <span>&bull; I would not <strong>(14)</strong> <span class="drop-slot s2-drop" data-gap="14" role="button" tabindex="0" aria-label="Gap 14 drop zone"><span class="slot-placeholder">drop word</span></span> to endorse this show.</span>
+                  <span class="feedback-msg" id="fb-s2-14"></span>
+                </div>
+                <div class="expr-row" data-q="15">
+                  <span>&bull; I would whole-heartedly <strong>(15)</strong> <span class="drop-slot s2-drop" data-gap="15" role="button" tabindex="0" aria-label="Gap 15 drop zone"><span class="slot-placeholder">drop word</span></span> it to enthusiasts.</span>
+                  <span class="feedback-msg" id="fb-s2-15"></span>
+                </div>
+                <div class="expr-row" data-q="16">
+                  <span>&bull; I can <strong>(16)</strong> <span class="drop-slot s2-drop" data-gap="16" role="button" tabindex="0" aria-label="Gap 16 drop zone"><span class="slot-placeholder">drop word</span></span> the show without reservation.</span>
+                  <span class="feedback-msg" id="fb-s2-16"></span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="actions-bar">
+          <button type="button" class="btn-check" id="check-s2">Check Answers</button>
+          <button type="button" class="btn-reset" id="reset-s2">Try Again</button>
+          <span class="score-badge" id="score-s2">Task Score: — / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WRITING TASK -->
+    <section id="panel-s3" class="tab-panel" role="tabpanel">
+      <div class="listening-pane">
+        <h2>3. Writing Task &amp; Structure</h2>
+        <p class="instructions">Choose one of the topics below and write your C1 review (210–240 words).</p>
+      </div>
+
+      <div class="questions-container" id="q-container-s3">
+        <div class="question-block">
+          <div class="question-stem">Task Prompts — Choose one of the topics below (210–240 words):</div>
+          <div class="options-group">
+            <label class="option-label">
+              <input type="radio" name="s3_topic" value="1" />
+              <span><strong>1.</strong> A popular movie, TV series, or documentary you watched recently.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s3_topic" value="2" />
+              <span><strong>2.</strong> A local restaurant, café, or dining venue in your city.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s3_topic" value="3" />
+              <span><strong>3.</strong> A live music concert, theatrical performance, or local event you attended.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-stem">Writing Guidelines &amp; Required Structure (210–240 words):</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Paragraph Content &amp; Strategic Guidelines</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cat-col">Title</td>
+                <td>Craft a catchy, engaging title that incorporates evaluative vocabulary.</td>
+              </tr>
+              <tr>
+                <td class="cat-col">Paragraph 1: Introduction</td>
+                <td>
+                  <ul class="guidelines-list">
+                    <li>Hook the reader immediately.</li>
+                    <li>Establish key context (event/item name, venue/platform, genre).</li>
+                    <li>Outline baseline expectations and general initial reaction.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="cat-col">Paragraph 2: Key Highlights</td>
+                <td>
+                  <ul class="guidelines-list">
+                    <li>Analyse 2–3 outstanding elements (e.g., performance quality, technical production).</li>
+                    <li>Support praise with specific evidence using evaluative adjectives.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="cat-col">Paragraph 3: Critical Evaluation</td>
+                <td>
+                  <ul class="guidelines-list">
+                    <li>Introduce 1–2 constructive criticisms (e.g., pacing issues, service flaws).</li>
+                    <li>Maintain a balanced, semi-formal tone without being overly harsh.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="cat-col">Paragraph 4: Verdict &amp; Recommendation</td>
+                <td>
+                  <ul class="guidelines-list">
+                    <li>Provide a succinct synthesis of your overall assessment.</li>
+                    <li>Deliver a targeted, nuanced recommendation specifying the ideal audience.</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="writing-workspace" id="writing-workspace">
+          <div class="writing-editor-pane">
+            <label class="field-label" for="s3-title">Review Title</label>
+            <input type="text" id="s3-title" class="text-input" placeholder="Write a catchy, evaluative title for your review..." />
+
+            <label class="field-label" for="s3-body">Your Review (210–240 words)</label>
+            <textarea id="s3-body" class="textarea-input" placeholder="Write your introduction, key highlights, critical evaluation, and verdict & recommendation here..."></textarea>
+
+            <div class="counter-row">
+              <span>Word count: <strong id="s3-wc">0</strong></span>
+              <span class="wc-status" id="s3-wc-status">Target: 210–240 words</span>
+            </div>
+
+            <div class="actions-bar">
+              <button type="button" class="btn-download" id="download-writing-btn">Download Copy (.txt)</button>
+              <button type="button" class="btn-reset" id="clear-writing-btn">Clear Draft</button>
+            </div>
+          </div>
+
+          <aside class="vocab-checklist-pane" aria-label="Live Vocabulary Checklist">
+            <div class="vocab-checklist-header">
+              <h3>Vocabulary Checklist</h3>
+              <span class="vocab-tick-counter" id="s3-vocab-counter">0 / 18</span>
+            </div>
+            <p class="vocab-checklist-sub">Words &amp; expressions ticked automatically as you write (including inflections).</p>
+            <div class="vocab-live-list" id="s3-vocab-live-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RESULTS PANEL -->
+    <section id="panel-results" class="tab-panel" role="tabpanel">
+      <div class="results-card">
+        <h2>Results Panel</h2>
+        <p class="instructions">Your provisional average is calculated across completed tasks only. A final average of 6.5 or higher is required to pass.</p>
+        
+        
+
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">Average Score</div>
+            <div class="stat-value" id="avg-score">&mdash; / 10</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Completed</div>
+            <div class="stat-value" id="completed-count">0 / 2</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value" id="pending-count">2 / 2</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Status</div>
+            <div style="margin-top: 6px;"><span id="overall-status" class="status-badge status-provisional">PROVISIONAL</span></div>
+          </div>
+        </div>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Status</th>
+              <th>Score (/ 10)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Example (Gap 1 &amp; Gap 2)</td>
+              <td id="row-status-s1">Pending</td>
+              <td id="row-score-s1">&mdash;</td>
+            </tr>
+            <tr>
+              <td>2. Useful Language (1–17)</td>
+              <td id="row-status-s2">Pending</td>
+              <td id="row-score-s2">&mdash;</td>
+            </tr>
+            <tr>
+              <td>3. Writing Task (210–240 words)</td>
+              <td>Open Writing Task</td>
+              <td>Self / Teacher Assessed</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="student-receipt-box" id="student-receipt-panel">
+          <h4>📝 Student Submission Receipt</h4>
+          <div class="student-fields-grid">
+            <div class="student-field-group">
+              <label for="student-name-input">Student Full Name</label>
+              <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="updateResultsPanel()" />
+            </div>
+            <div class="student-field-group">
+              <label for="student-group-input">Group / Class (Optional)</label>
+              <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateResultsPanel()" />
+            </div>
+          </div>
+          <div class="receipt-summary-grid">
+            <div class="receipt-item">
+              <span>Student</span>
+              <strong id="rec-student-name">Not specified</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Group</span>
+              <strong id="rec-student-group">—</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Task 1 / Task 2</span>
+              <strong id="rec-tasks-breakdown">-- / --</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Average &amp; Status</span>
+              <strong id="rec-avg-status">— / 10 (PROVISIONAL)</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Date &amp; Time</span>
+              <strong id="rec-timestamp">—</strong>
+            </div>
+          </div>
+        </div>      </div>
+    </section>
+  </main>
+
+  <script>
+window.taskScores = { s1: null, s2: null };
+
+const S1_KEY = { "1": "Option 1", "2": "Option 2" };
+const S2_WORDS = [
+  "scene", "perspective", "captures", "atmosphere", "bar",
+  "standout", "flawless", "hype", "apart",
+  "shortcoming", "drawbacks", "short", "flaw",
+  "verdict", "hesitate", "recommend", "praise"
+];
+const S2_KEY = {
+  "1": "scene",
+  "2": "perspective",
+  "3": "captures",
+  "4": "atmosphere",
+  "5": "standout",
+  "6": "flawless",
+  "7": "hype",
+  "8": "apart",
+  "9": "shortcoming",
+  "10": "drawbacks",
+  "11": "short",
+  "12": "flaw",
+  "13": "verdict",
+  "14": "hesitate",
+  "15": "recommend",
+  "16": "praise",
+  "17": "bar"
+};
+
+const GAP1_PREVIEW = {
+  "Option 1": "Attending Neon Symphony at the Grand Arena last Friday, expectations were admittedly high given the media hype surrounding this fusion of classical orchestra and modern light projection. For the most part, this ambitious production unquestionably delivered on its promises.",
+  "Option 2": "I went to see Neon Symphony last Friday because my friends said it was awesome. I really love concerts so I bought a ticket online right away. In this review, I am going to tell you all about the good points and bad points of the show.",
+  "Option 3": "Is classical music dead in the twenty-first century? While traditionalists might argue that orchestral performances have lost their appeal, modern digital innovations are radically reshaping how live music is consumed by modern audiences."
+};
+
+const GAP2_PREVIEW = {
+  "Option 1": "In short, the concert was okay but the queues were too long. If you don't mind waiting for a drink, you should probably go and see it if you have nothing better to do on Friday evening.",
+  "Option 2": "All things considered, Neon Symphony is a triumphant, visually arresting production that manages to captivate both seasoned concertgoers and novices alike. Despite minor operational hiccups, I would not hesitate to recommend this remarkable show to anyone seeking an uplifting night out.",
+  "Option 3": "To conclude, performing arts are a vital part of urban culture. Governments ought to invest more heavily in local arenas and concert halls so that more citizens can access high-quality live music in the future."
+};
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    const targetId = btn.getAttribute('data-tab');
+    document.getElementById(targetId).classList.add('active');
+    updateResultsPanel();
+  });
+});
+
+let selectedChipWord = null;
+
+function getS2Assignments() {
+  const map = {};
+  document.querySelectorAll('.s2-drop').forEach(slot => {
+    const gap = slot.getAttribute('data-gap');
+    const word = slot.getAttribute('data-value') || '';
+    if (word) map[gap] = word;
+  });
+  return map;
+}
+
+function renderS2Slot(slot) {
+  const word = slot.getAttribute('data-value') || '';
+  if (word) {
+    slot.classList.add('filled');
+    slot.innerHTML = '<span class="slot-word">' + word + '</span><button type="button" class="clear-word" title="Remove word" aria-label="Remove word">&times;</button>';
+    const clearBtn = slot.querySelector('.clear-word');
+    clearBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      slot.removeAttribute('data-value');
+      renderS2Slot(slot);
+      updateS2Chips();
+    });
+  } else {
+    slot.classList.remove('filled');
+    slot.innerHTML = '<span class="slot-placeholder">drop word</span>';
+  }
+}
+
+function assignWordToSlot(word, targetSlot) {
+  if (!word || !targetSlot) return;
+  const previousWord = targetSlot.getAttribute('data-value') || '';
+
+  // If word is already in another slot, move it cleanly
+  document.querySelectorAll('.s2-drop').forEach(other => {
+    if (other !== targetSlot && other.getAttribute('data-value') === word) {
+      if (previousWord) {
+        other.setAttribute('data-value', previousWord);
+      } else {
+        other.removeAttribute('data-value');
+      }
+      renderS2Slot(other);
+    }
+  });
+
+  targetSlot.setAttribute('data-value', word);
+  renderS2Slot(targetSlot);
+  selectedChipWord = null;
+  document.querySelectorAll('#s2-word-chips .chip').forEach(c => c.classList.remove('selected-chip'));
+  updateS2Chips();
+}
+
+function setupS2DragAndDrop() {
+  document.querySelectorAll('#s2-word-chips .chip').forEach(chip => {
+    const word = chip.getAttribute('data-word');
+    chip.setAttribute('draggable', 'true');
+
+    chip.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', word);
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    chip.addEventListener('click', () => {
+      if (selectedChipWord === word) {
+        selectedChipWord = null;
+        chip.classList.remove('selected-chip');
+      } else {
+        selectedChipWord = word;
+        document.querySelectorAll('#s2-word-chips .chip').forEach(c => c.classList.remove('selected-chip'));
+        chip.classList.add('selected-chip');
+      }
+    });
+  });
+
+  document.querySelectorAll('.s2-drop').forEach(slot => {
+    renderS2Slot(slot);
+
+    slot.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      slot.classList.add('drag-over');
+      const margin = 75;
+      if (e.clientY < margin) {
+        window.scrollBy({ top: -14, behavior: 'auto' });
+      } else if (window.innerHeight - e.clientY < margin) {
+        window.scrollBy({ top: 14, behavior: 'auto' });
+      }
+    });
+
+    slot.addEventListener('dragleave', () => {
+      slot.classList.remove('drag-over');
+    });
+
+    slot.addEventListener('drop', (e) => {
+      e.preventDefault();
+      slot.classList.remove('drag-over');
+      const word = e.dataTransfer.getData('text/plain') || selectedChipWord;
+      if (word) {
+        assignWordToSlot(word, slot);
+      }
+    });
+
+    slot.addEventListener('click', () => {
+      if (selectedChipWord) {
+        assignWordToSlot(selectedChipWord, slot);
+      }
+    });
+  });
+}
+
+function updateS1Preview() {
+  const g1 = document.querySelector('input[name="s1_gap1"]:checked');
+  const g2 = document.querySelector('input[name="s1_gap2"]:checked');
+  const el1 = document.getElementById('preview-gap1');
+  const el2 = document.getElementById('preview-gap2');
+
+  if (g1 && GAP1_PREVIEW[g1.value]) {
+    el1.textContent = GAP1_PREVIEW[g1.value];
+    el1.classList.add('filled');
+  } else {
+    el1.textContent = '[GAP 1: INTRODUCTION]';
+    el1.classList.remove('filled');
+  }
+
+  if (g2 && GAP2_PREVIEW[g2.value]) {
+    el2.textContent = GAP2_PREVIEW[g2.value];
+    el2.classList.add('filled');
+  } else {
+    el2.textContent = '[GAP 2: CONCLUSION]';
+    el2.classList.remove('filled');
+  }
+}
+
+function updateS2Chips() {
+  const used = new Set();
+  document.querySelectorAll('.s2-drop').forEach(slot => {
+    const val = slot.getAttribute('data-value');
+    if (val) used.add(val);
+  });
+  document.querySelectorAll('#s2-word-chips .chip').forEach(chip => {
+    chip.classList.toggle('used', used.has(chip.getAttribute('data-word')));
+  });
+}
+
+function updateWordCount() {
+  const titleVal = document.getElementById('s3-title').value.trim();
+  const bodyVal = document.getElementById('s3-body').value.trim();
+  const combined = (titleVal + ' ' + bodyVal).trim();
+  const count = combined ? combined.split(/\s+/).filter(Boolean).length : 0;
+  document.getElementById('s3-wc').textContent = count;
+
+  const badge = document.getElementById('s3-wc-status');
+  badge.className = 'wc-status';
+  if (count === 0) {
+    badge.textContent = 'Target: 210–240 words';
+  } else if (count >= 210 && count <= 240) {
+    badge.textContent = 'On target (210–240)';
+    badge.classList.add('ok');
+  } else if (count < 210) {
+    badge.textContent = (210 - count) + ' words below 210';
+    badge.classList.add('warn');
+  } else {
+    badge.textContent = (count - 240) + ' words above 240';
+    badge.classList.add('warn');
+  }
+}
+
+function updateResultsPanel() {
+  const keys = ['s1', 's2'];
+  const completedVals = [];
+  let completedCount = 0;
+
+  keys.forEach(k => {
+    const val = window.taskScores[k];
+    const statusEl = document.getElementById('row-status-' + k);
+    const scoreEl = document.getElementById('row-score-' + k);
+    if (val === null || val === undefined) {
+      statusEl.textContent = 'Pending';
+      scoreEl.textContent = '—';
+    } else {
+      completedCount += 1;
+      completedVals.push(val);
+      statusEl.textContent = 'Completed';
+      scoreEl.textContent = val.toFixed(1) + ' / 10';
+    }
+  });
+
+  const pendingCount = 2 - completedCount;
+  document.getElementById('completed-count').textContent = completedCount + ' / 2';
+  document.getElementById('pending-count').textContent = pendingCount + ' / 2';
+
+  const avgEl = document.getElementById('avg-score');
+  const statusBadge = document.getElementById('overall-status');
+  statusBadge.className = 'status-badge';
+
+  const headerReadout = document.getElementById('header-average-text');
+  const headerFill = document.getElementById('header-progress-bar');
+  const headerBar = document.getElementById('header-progress-bar');
+
+  if (completedVals.length === 0) {
+    avgEl.textContent = '— / 10';
+    statusBadge.textContent = 'PROVISIONAL';
+    statusBadge.classList.add('status-provisional');
+    if (headerReadout) headerReadout.textContent = '0.0 / 10 (Provisional)';
+    if (headerFill) {
+      headerFill.style.width = '0%';
+      headerFill.style.backgroundColor = '#f0ccb5';
+    }
+    if (headerBar) headerBar.setAttribute('aria-valuenow', '0');
+  } else {
+    const avg = completedVals.reduce((a, b) => a + b, 0) / completedVals.length;
+    avgEl.textContent = avg.toFixed(2) + ' / 10';
+    const pct = Math.max(0, Math.min(100, (avg / 10) * 100));
+    if (headerFill) headerFill.style.width = pct.toFixed(1) + '%';
+    if (headerBar) headerBar.setAttribute('aria-valuenow', avg.toFixed(1));
+
+    if (completedCount < 2) {
+      statusBadge.textContent = 'PROVISIONAL';
+      statusBadge.classList.add('status-provisional');
+      if (headerReadout) headerReadout.textContent = avg.toFixed(1) + ' / 10 (Provisional)';
+      if (headerFill) headerFill.style.backgroundColor = '#f0ccb5';
+    } else if (avg >= 6.5) {
+      statusBadge.textContent = 'PASSED';
+      statusBadge.classList.add('status-passed');
+      if (headerReadout) headerReadout.textContent = avg.toFixed(1) + ' / 10 (Passed)';
+      if (headerFill) headerFill.style.backgroundColor = '#86efac';
+    } else {
+      statusBadge.textContent = 'NOT PASSED';
+      statusBadge.classList.add('status-failed');
+      if (headerReadout) headerReadout.textContent = avg.toFixed(1) + ' / 10 (Not Passed)';
+      if (headerFill) headerFill.style.backgroundColor = '#fca5a5';
+    }
+  }
+
+}
+
+document.querySelectorAll('input[name="s1_gap1"], input[name="s1_gap2"]').forEach(r => {
+  r.addEventListener('change', updateS1Preview);
+});
+
+document.getElementById('check-s1').addEventListener('click', () => {
+  let correct = 0;
+  const total = Object.keys(S1_KEY).length;
+  Object.keys(S1_KEY).forEach(q => {
+    const name = q === '1' ? 's1_gap1' : 's1_gap2';
+    const sel = document.querySelector('input[name="' + name + '"]:checked');
+    const fb = document.getElementById('fb-s1-' + q);
+    fb.className = 'feedback-msg';
+    if (sel && sel.value === S1_KEY[q]) {
+      correct++;
+      fb.textContent = '✓ Correct!';
+      fb.classList.add('correct');
+    } else {
+      fb.textContent = '✗ Incorrect (Correct answer: ' + S1_KEY[q] + ')';
+      fb.classList.add('incorrect');
+    }
+  });
+  const score10 = (correct / total) * 10;
+  window.taskScores.s1 = score10;
+  document.getElementById('score-s1').textContent = 'Task Score: ' + score10.toFixed(1) + ' / 10';
+  updateResultsPanel();
+});
+
+document.getElementById('reset-s1').addEventListener('click', () => {
+  document.querySelectorAll('input[name="s1_gap1"], input[name="s1_gap2"]').forEach(r => { r.checked = false; });
+  ['1', '2'].forEach(q => {
+    const fb = document.getElementById('fb-s1-' + q);
+    fb.textContent = '';
+    fb.className = 'feedback-msg';
+  });
+  window.taskScores.s1 = null;
+  document.getElementById('score-s1').textContent = 'Task Score: — / 10';
+  updateS1Preview();
+  updateResultsPanel();
+});
+
+document.getElementById('check-s2').addEventListener('click', () => {
+  let correct = 0;
+  const assignments = getS2Assignments();
+  const total = Object.keys(S2_KEY).length;
+  Object.keys(S2_KEY).forEach((k) => {
+    const val = assignments[k] || '';
+    const fb = document.getElementById('fb-s2-' + k);
+    fb.className = 'feedback-msg';
+    if (val === S2_KEY[k]) {
+      correct++;
+      fb.textContent = '✓ Correct!';
+      fb.classList.add('correct');
+    } else {
+      fb.textContent = '✗ Incorrect (Correct answer: ' + S2_KEY[k] + ')';
+      fb.classList.add('incorrect');
+    }
+  });
+  const score10 = (correct / total) * 10;
+  window.taskScores.s2 = score10;
+  document.getElementById('score-s2').textContent = 'Task Score: ' + score10.toFixed(1) + ' / 10';
+  updateResultsPanel();
+});
+
+document.getElementById('reset-s2').addEventListener('click', () => {
+  selectedChipWord = null;
+  document.querySelectorAll('#s2-word-chips .chip').forEach(c => c.classList.remove('selected-chip'));
+  document.querySelectorAll('.s2-drop').forEach(slot => {
+    slot.removeAttribute('data-value');
+    renderS2Slot(slot);
+  });
+  Object.keys(S2_KEY).forEach(k => {
+    const fb = document.getElementById('fb-s2-' + k);
+    fb.textContent = '';
+    fb.className = 'feedback-msg';
+  });
+  window.taskScores.s2 = null;
+  document.getElementById('score-s2').textContent = 'Task Score: — / 10';
+  updateS2Chips();
+  updateResultsPanel();
+});
+
+
+
+
+const WRITING_CHECKLIST_ITEMS = [
+  { id: "scene", label: "scene", patterns: [/\bscenes?\b/i] },
+  { id: "set-the-scene", label: "set the scene", patterns: [/\b(?:set|sets|setting)\s+the\s+scene\b/i] },
+  { id: "perspective", label: "perspective", patterns: [/\bperspectives?\b/i] },
+  { id: "captures", label: "captures", patterns: [/\b(?:capture|captures|captured|capturing)\b/i] },
+  { id: "atmosphere", label: "atmosphere", patterns: [/\batmospheres?\b/i] },
+  { id: "set-the-bar", label: "set the bar", patterns: [/\b(?:set|sets|setting)\s+the\s+bar\b/i] },
+  { id: "standout", label: "standout", patterns: [/\bstandouts?\b/i] },
+  { id: "flawless", label: "flawless", patterns: [/\bflawlessly?\b/i, /\bflawless\b/i] },
+  { id: "hype", label: "hype", patterns: [/\bhype(?:d|s|ing)?\b/i] },
+  { id: "apart", label: "set ... apart", patterns: [/\bset(?:s|ting)?\s+(?:this|the|it|them|performance|production)\s+apart\b/i, /\bapart\b/i] },
+  { id: "shortcoming", label: "shortcoming", patterns: [/\bshortcomings?\b/i] },
+  { id: "drawbacks", label: "drawbacks", patterns: [/\bdrawbacks?\b/i] },
+  { id: "fall-short", label: "fall short", patterns: [/\b(?:fall|falls|fell|fallen|falling)\s+short\b/i] },
+  { id: "flaw", label: "flaw", patterns: [/\bflaws?\b/i] },
+  { id: "verdict", label: "verdict", patterns: [/\bverdicts?\b/i] },
+  { id: "hesitate", label: "hesitate", patterns: [/\b(?:hesitate|hesitates|hesitated|hesitating)\b/i] },
+  { id: "recommend", label: "recommend", patterns: [/\b(?:recommend|recommends|recommended|recommending|recommendation)\b/i] },
+  { id: "praise", label: "praise", patterns: [/\b(?:praise|praises|praised|praising)\b/i] }
+];
+
+function renderLiveVocabChecklist() {
+  const listEl = document.getElementById('s3-vocab-live-list');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  WRITING_CHECKLIST_ITEMS.forEach(item => {
+    const badge = document.createElement('span');
+    badge.className = 'vocab-live-item';
+    badge.id = 'live-vocab-' + item.id;
+    badge.innerHTML = '<span class="tick-icon">✓</span><span>' + item.label + '</span>';
+    listEl.appendChild(badge);
+  });
+}
+
+function updateLiveVocabTicks(text) {
+  let checkedCount = 0;
+  WRITING_CHECKLIST_ITEMS.forEach(item => {
+    const matched = item.patterns.some(rx => rx.test(text));
+    const el = document.getElementById('live-vocab-' + item.id);
+    if (el) {
+      el.classList.toggle('checked', matched);
+    }
+    if (matched) checkedCount += 1;
+  });
+  const counterEl = document.getElementById('s3-vocab-counter');
+  if (counterEl) {
+    counterEl.textContent = checkedCount + ' / ' + WRITING_CHECKLIST_ITEMS.length;
+  }
+}
+
+function handleWritingInput() {
+  updateWordCount();
+  const titleVal = (document.getElementById('s3-title')?.value || '');
+  const bodyVal = (document.getElementById('s3-body')?.value || '');
+  updateLiveVocabTicks(titleVal + ' ' + bodyVal);
+}
+
+function downloadWritingCopy() {
+  const topicInput = document.querySelector('input[name="s3_topic"]:checked');
+  const topicText = topicInput
+    ? topicInput.closest('label')?.innerText.trim() || ('Topic ' + topicInput.value)
+    : 'Not selected';
+  const titleVal = (document.getElementById('s3-title')?.value || '').trim();
+  const bodyVal = (document.getElementById('s3-body')?.value || '').trim();
+  const fullText = (titleVal + ' ' + bodyVal).trim();
+  const wordCount = fullText ? fullText.split(/\s+/).filter(Boolean).length : 0;
+
+  const usedVocab = WRITING_CHECKLIST_ITEMS
+    .filter(item => item.patterns.some(rx => rx.test(fullText)))
+    .map(item => item.label);
+
+  const lines = [
+    'C1 WRITING ACTIVITY — REVIEW DRAFT',
+    'Topic: ' + topicText,
+    'Word Count: ' + wordCount + ' (Target: 210–240 words)',
+    'Target Vocabulary Used (' + usedVocab.length + '/' + WRITING_CHECKLIST_ITEMS.length + '): ' + (usedVocab.length ? usedVocab.join(', ') : 'None yet'),
+    '------------------------------------------------------------',
+    '',
+    titleVal ? titleVal.toUpperCase() : '[NO TITLE]',
+    '',
+    bodyVal || '[NO TEXT WRITTEN YET]'
+  ];
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeSlug = (titleVal || 'c1-review-draft')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'c1-review-draft';
+  a.href = url;
+  a.download = safeSlug + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function setupWritingWorkspace() {
+  renderLiveVocabChecklist();
+  const titleEl = document.getElementById('s3-title');
+  const bodyEl = document.getElementById('s3-body');
+  const dlBtn = document.getElementById('download-writing-btn');
+  const clearBtn = document.getElementById('clear-writing-btn');
+
+  if (titleEl) titleEl.addEventListener('input', handleWritingInput);
+  if (bodyEl) bodyEl.addEventListener('input', handleWritingInput);
+  if (dlBtn) dlBtn.addEventListener('click', downloadWritingCopy);
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      if (titleEl) titleEl.value = '';
+      if (bodyEl) bodyEl.value = '';
+      handleWritingInput();
+    });
+  }
+  handleWritingInput();
+}
+
+function initActivity() {
+  setupS2DragAndDrop();
+  setupWritingWorkspace();
+  updateS2Chips();
+  updateResultsPanel();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initActivity);
+} else {
+  initActivity();
+}
+  </script>
+
+<script>
+function syncPrintReceipt() {
+  var nameInput = document.getElementById('student-name-input');
+  var groupInput = document.getElementById('student-group-input');
+  var titleInput = document.getElementById('s3-title');
+  var bodyInput = document.getElementById('s3-body');
+
+  if (nameInput) nameInput.setAttribute('value', nameInput.value);
+  if (groupInput) groupInput.setAttribute('value', groupInput.value);
+  if (titleInput) titleInput.setAttribute('value', titleInput.value);
+
+  var studentName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'Not specified';
+  var studentGroup = (groupInput && groupInput.value.trim()) ? groupInput.value.trim() : '—';
+  var nowStr = new Date().toLocaleString('en-GB', {
+    day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+
+  var s1 = (window.taskScores && window.taskScores.s1 !== null && window.taskScores.s1 !== undefined) ? window.taskScores.s1.toFixed(1) : '--';
+  var s2 = (window.taskScores && window.taskScores.s2 !== null && window.taskScores.s2 !== undefined) ? window.taskScores.s2.toFixed(1) : '--';
+  var avgEl = document.getElementById('avg-score');
+  var statusEl = document.getElementById('overall-status');
+  var avgText = avgEl ? avgEl.textContent.replace(/\s*\/\s*10$/, '') : '—';
+  var statusText = statusEl ? statusEl.textContent.trim() : 'PROVISIONAL';
+
+  var recName = document.getElementById('rec-student-name') || document.getElementById('rec-name');
+  var recGroup = document.getElementById('rec-student-group') || document.getElementById('rec-group');
+  var recTasks = document.getElementById('rec-tasks-breakdown');
+  var recAvgStatus = document.getElementById('rec-avg-status');
+  var recTime = document.getElementById('rec-timestamp') || document.getElementById('rec-time');
+  if (recName) recName.textContent = studentName;
+  if (recGroup) recGroup.textContent = studentGroup;
+  if (recTasks) recTasks.textContent = s1 + ' / ' + s2;
+  if (recAvgStatus) recAvgStatus.textContent = avgText + ' / 10 (' + statusText + ')';
+  if (recTime) recTime.textContent = nowStr;
+
+  var stripName = document.getElementById('receipt-student-display');
+  var stripGroup = document.getElementById('receipt-group-display');
+  var stripDate = document.getElementById('receipt-date-display');
+  if (stripName) stripName.textContent = 'Student: ' + studentName;
+  if (stripGroup) stripGroup.textContent = 'Group: ' + studentGroup;
+  if (stripDate) stripDate.textContent = 'Exported: ' + nowStr;
+
+}
+
+function exportWorkshopPDF() {
+  syncPrintReceipt();
+
+  // Print the learner's draft as readable text rather than an empty form control.
+  var fields = [
+    { id: 's3-title', label: 'Review Title' },
+    { id: 's3-body', label: 'Your Review' }
+  ];
+  var added = [];
+
+  fields.forEach(function (field) {
+    var input = document.getElementById(field.id);
+    if (!input) return;
+
+    var printable = document.createElement('div');
+    printable.className = 'print-writing-answer';
+    printable.setAttribute('data-print-copy-for', field.id);
+    printable.textContent = input.value.trim() || 'No answer provided.';
+    input.insertAdjacentElement('afterend', printable);
+    added.push(printable);
+  });
+
+  var cleanup = function () {
+    added.forEach(function (node) {
+      if (node.parentNode) node.parentNode.removeChild(node);
+    });
+    window.removeEventListener('afterprint', cleanup);
+  };
+
+  window.addEventListener('afterprint', cleanup);
+  window.print();
+  // Fallback for browsers that do not fire afterprint reliably.
+  setTimeout(cleanup, 1500);
+}
+</script>
+
+</body>
+</html>

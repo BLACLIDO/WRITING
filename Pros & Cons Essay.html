@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing Activity: C1 Pros and Cons Essay</title>
+  <style>
+:root {
+  --bg-page: #f5f7f5;
+  --bg-card: #ffffff;
+  --bg-header: #356852;
+  --bg-header-accent: #27513f;
+  --text-main: #1c2822;
+  --text-muted: #5c6e65;
+  --primary: #2d6a4f;
+  --primary-hover: #23543e;
+  --primary-soft: #eef6f1;
+  --primary-border: #c5dfd0;
+  --accent: #c86d3b;
+  --accent-hover: #ae592b;
+  --accent-soft: #fdf4ee;
+  --accent-border: #f0ccb5;
+  --secondary: #4e6359;
+  --secondary-hover: #3b4d44;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --success-border: #86efac;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --error-border: #fca5a5;
+  --border: #dce5df;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 14px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.main-container {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.header-banner {
+  background: linear-gradient(125deg, #3a6f57 0%, #2b5944 68%, #9c5b36 100%);
+  color: #ffffff;
+  padding: 24px 28px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(39, 81, 63, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.header-title-area {
+  flex: 1 1 320px;
+}
+
+.header-title-area .level-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.header-title-area h1 {
+  margin: 0 0 6px;
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.header-title-area .subtitle {
+  margin: 0;
+  color: #e6f0eb;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.header-actions-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-pdf-download {
+  background: linear-gradient(135deg, #d97c47 0%, #c86d3b 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(20, 38, 30, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-pdf-download:hover {
+  background: linear-gradient(135deg, #c86d3b 0%, #ae592b 100%);
+  transform: translateY(-1px);
+}
+
+.btn-pdf-download svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.score-banner-card {
+  background: rgba(20, 38, 30, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 245px;
+  backdrop-filter: blur(4px);
+}
+
+.score-banner-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e6f0eb;
+}
+
+.score-banner-title strong {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #f0ccb5;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.print-only-meta {
+  display: none;
+}
+
+.tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.listening-pane {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(19, 34, 27, 0.05);
+}
+
+.listening-pane h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+
+.listening-pane .instructions {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.questions-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 4px rgba(19, 34, 27, 0.05);
+}
+
+.question-block {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.question-block:last-of-type {
+  border-bottom: none;
+}
+
+.question-stem {
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.option-label:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.option-label input[type="radio"] {
+  margin-top: 3px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.model-review-box {
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.model-review-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  color: var(--primary);
+}
+
+.model-review-box p {
+  margin: 8px 0;
+}
+
+.gap-slot {
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  color: var(--accent-hover);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 8px 0;
+  font-size: 0.92rem;
+}
+
+.gap-slot.filled {
+  background: var(--primary-soft);
+  border-style: solid;
+  border-color: var(--primary-border);
+  color: var(--text-main);
+  font-weight: 400;
+}
+
+.reference-box {
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.reference-box h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.vocab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+}
+
+.chip:active {
+  cursor: grabbing;
+}
+
+.chip.selected-chip {
+  outline: 2px solid var(--primary);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.18);
+  transform: translateY(-1px);
+}
+
+.chip.used {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.cat-col {
+  width: 28%;
+  font-weight: 700;
+  background: #f9fbf9;
+}
+
+.expr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eef3f0;
+}
+
+.expr-row:last-child {
+  border-bottom: none;
+}
+
+.drop-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 126px;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1.5px dashed #8aa698;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.drop-slot:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.drop-slot.drag-over {
+  border-style: solid;
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: scale(1.02);
+}
+
+.drop-slot.filled {
+  border-style: solid;
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+.drop-slot .clear-word {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.drop-slot .clear-word:hover {
+  color: var(--error-text);
+}
+
+#panel-s2 .questions-container {
+  padding: 14px 18px;
+}
+
+#panel-s2 .reference-box {
+  position: sticky;
+  top: 8px;
+  z-index: 15;
+  background: #ffffff;
+  border: 1px solid var(--primary-border);
+  box-shadow: 0 3px 10px rgba(28, 40, 34, 0.08);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+#panel-s2 .reference-box h3 {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+}
+
+#panel-s2 .vocab-chips {
+  gap: 6px;
+}
+
+#panel-s2 .chip {
+  padding: 3px 9px;
+  font-size: 0.8rem;
+}
+
+#panel-s2 .data-table th,
+#panel-s2 .data-table td {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+#panel-s2 .expr-row {
+  padding: 3px 0;
+  gap: 6px;
+}
+
+#panel-s2 .drop-slot {
+  min-width: 112px;
+  min-height: 25px;
+  padding: 1px 8px;
+  font-size: 0.84rem;
+}
+
+#panel-s2 .feedback-msg {
+  margin-top: 2px;
+  padding: 3px 8px;
+  font-size: 0.82rem;
+}
+
+#panel-s2 .actions-bar {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.section-subhead {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.text-input,
+.textarea-input {
+  padding: 6px 10px;
+  border: 1px solid #c5d1ca;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--text-main);
+}
+
+.text-input:focus,
+.textarea-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.14);
+}
+
+.text-input {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.textarea-input {
+  width: 100%;
+  min-height: 210px;
+  resize: vertical;
+}
+
+.guidelines-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.counter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.wc-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-border);
+}
+
+.wc-status.ok {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+.wc-status.warn {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-check {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-check:hover {
+  background: var(--primary-hover);
+}
+
+.btn-reset {
+  background: var(--secondary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  background: var(--secondary-hover);
+}
+
+.score-badge {
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+
+.feedback-msg {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: none;
+}
+
+.feedback-msg.correct {
+  display: block;
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.feedback-msg.incorrect {
+  display: block;
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+}
+
+.results-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(19, 34, 27, 0.05);
+}
+
+.results-card h2 {
+  margin: 0 0 6px;
+}
+
+.results-card .instructions {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.stat-box {
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.status-provisional {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-border);
+}
+
+.status-passed {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-failed {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+table.breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table.breakdown-table th,
+table.breakdown-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Student Submission Receipt Card */
+.student-receipt-box {
+  margin-top: 22px;
+  background: #f9fbf9;
+  border: 1.5px solid var(--primary-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.student-receipt-box h4 {
+  margin: 0 0 12px;
+  color: var(--primary);
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.student-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.student-field-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.student-field-group input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #c5d1ca;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: #ffffff;
+}
+
+.receipt-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 0.88rem;
+}
+
+.receipt-item span {
+  color: var(--text-muted);
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.receipt-item strong {
+  color: var(--text-main);
+  font-size: 0.94rem;
+}
+
+.writing-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(240px, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+@media (max-width: 820px) {
+  .writing-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.writing-editor-pane {
+  background: #f9fbf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.writing-editor-pane label.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.vocab-checklist-pane {
+  position: sticky;
+  top: 12px;
+  background: #ffffff;
+  border: 1px solid var(--primary-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(28, 40, 34, 0.05);
+}
+
+.vocab-checklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.vocab-checklist-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.vocab-tick-counter {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  white-space: nowrap;
+}
+
+.vocab-checklist-sub {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.vocab-live-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 330px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.vocab-live-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: #f4f7f5;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  transition: all 0.14s ease;
+}
+
+.vocab-live-item .tick-icon {
+  font-weight: 800;
+  opacity: 0.35;
+}
+
+.vocab-live-item.checked {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+.vocab-live-item.checked .tick-icon {
+  opacity: 1;
+}
+
+.btn-download {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-download:hover {
+  background: var(--accent-hover);
+}
+
+/* ==========================================================================
+   DEDICATED PRINT / PDF EXPORT STYLESHEET
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 13mm 13mm 15mm 13mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 9.8pt !important;
+    color: #1c2822 !important;
+  }
+
+  .main-container {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .header-banner {
+    border-radius: 12px !important;
+    padding: 18px 22px !important;
+    margin-bottom: 12px !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .btn-pdf-download,
+  .tabs-nav,
+  .actions-bar,
+  .drop-slot .clear-word {
+    display: none !important;
+  }
+
+  .print-only-meta {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #eef6f1 !important;
+    border: 1px solid #c5dfd0 !important;
+    border-radius: 8px;
+    padding: 7px 12px;
+    margin-bottom: 12px;
+    font-size: 8.3pt;
+    color: #2d6a4f !important;
+    font-weight: 600;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Print every tab, not only the tab currently open on screen. */
+  .tab-panel,
+  .tab-panel:not(.active) {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 0 14px !important;
+  }
+
+  #panel-s1 {
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+
+  #panel-s2,
+  #panel-s3,
+  #panel-results {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  /* Let long activities and writing sections flow naturally across pages. */
+  .questions-container,
+  .results-card,
+  .writing-workspace,
+  .writing-editor-pane,
+  .summary-grid,
+  .student-receipt-box,
+  .receipt-summary-grid,
+  .data-table,
+  .data-table tbody,
+  .data-table tr {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  .listening-pane,
+  .model-review-box,
+  .reference-box,
+  .question-block,
+  .option-label,
+  .stat-box,
+  .student-receipt-box h4,
+  .receipt-item,
+  .section-subhead,
+  .writing-editor-pane label,
+  .vocab-checklist-header {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  h1, h2, h3, h4, .section-subhead {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  p, li, .question-block, .model-review-box, .expr-row {
+    orphans: 3;
+    widows: 3;
+  }
+
+  #panel-s2 .reference-box,
+  .vocab-checklist-pane {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  .writing-workspace {
+    display: block !important;
+  }
+
+  .vocab-checklist-pane {
+    margin-top: 14px !important;
+  }
+
+  .vocab-live-list {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .student-fields-grid {
+    display: none !important;
+  }
+
+  .student-receipt-box,
+  .receipt-summary-grid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-answer {
+    display: block !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+    min-height: 1.5em;
+    padding: 8px 10px;
+    margin: 0 0 12px;
+    background: #ffffff;
+    border: 1px solid #c5d1ca;
+    border-radius: 6px;
+    font: inherit;
+    color: #1c2822;
+  }
+
+  #s3-title,
+  #s3-body,
+  .student-field-group input {
+    display: none !important;
+  }
+
+  .counter-row {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .data-table th,
+  .data-table td,
+  .breakdown-table th,
+  .breakdown-table td {
+    padding: 6px 8px !important;
+  }
+
+  .drop-slot {
+    border-style: solid !important;
+    min-height: 22px !important;
+    color: #1c2822 !important;
+  }
+}
+  </style>
+</head>
+<body>
+  <main class="main-container">
+    <div class="header-banner">
+      <div class="header-title-area">
+        <span class="level-badge">Writing Bank &bull; Target: 210–240 Words &bull; Pros and Cons Essay</span>
+        <h1>Writing Activity: C1 Pros and Cons Essay</h1>
+        <p class="subtitle">Blanca Climent Domínguez</p>
+      </div>
+      <div class="header-actions-area">
+        <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete writing activity and results as a styled PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+        <div class="score-banner-card" id="header-counter-card" aria-label="Writing Average Counter">
+          <div class="score-banner-title">
+            <span>Writing Average:</span>
+            <strong id="header-avg-readout">0.0 / 10 (Provisional)</strong>
+          </div>
+          <div class="progress-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-bar">
+            <div class="progress-bar-fill" id="header-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="print-only-meta">
+      <span>Complete C1 Pros and Cons Essay Dossier &bull; Example, Useful Language, Writing Task &amp; Receipt</span>
+      <span id="pdf-export-date"></span>
+    </div>
+
+    <nav class="tabs-nav" role="tablist" aria-label="Writing Activity Sections">
+      <button type="button" class="tab-btn active" data-tab="panel-s1" role="tab" aria-selected="true">1. Example</button>
+      <button type="button" class="tab-btn" data-tab="panel-s2" role="tab" aria-selected="false">2. Useful Language</button>
+      <button type="button" class="tab-btn" data-tab="panel-s3" role="tab" aria-selected="false">3. Writing Task</button>
+      <button type="button" class="tab-btn" data-tab="panel-results" role="tab" aria-selected="false"><span style="display:inline-flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Results Panel</span></span></button>
+    </nav>
+
+    <!-- TAB 1: EXAMPLE -->
+    <section id="panel-s1" class="tab-panel active" role="tabpanel">
+      <div class="listening-pane">
+        <h2>1. Example</h2>
+        <p class="instructions">With a partner, discuss three reasons why smartphones make our lives better and three reasons why they do not (order 1–3 by importance). Read the essay below, check where the writer puts the main argument in each paragraph, and choose the most suitable introduction (GAP 1) and conclusion (GAP 2).</p>
+      </div>
+
+      <div class="questions-container" id="q-container-s1">
+        <div class="model-review-box">
+          <h3>Do smartphones really improve our lives?</h3>
+          <div class="gap-slot" id="preview-gap1">[GAP 1: INTRODUCTION]</div>
+          <p><strong>Arguments in favour:</strong> Perhaps the greatest benefit of smartphones is that they allow us to access an incredible amount of information. They are not just phones - we can also use them as maps, encyclopaedias, novels, entertainment systems, and much more. We live in an age of information, and smartphones help us to make the most of it all. In addition, they allow us to live our lives spontaneously. Whether you need a taxi, have to book a restaurant table, or want to identify stars in the night sky, you can do it straight away. Finally, they keep us in touch with our friends and family, and the social role they play in a fast-moving society is hugely important.</p>
+          <p><strong>Arguments against:</strong> However, there are strong arguments to suggest that what appear to be the advantages of smartphones can also have downsides. One drawback is the cost - monthly contracts are far from cheap and smartphones tend to become obsolete quickly, so people feel they need to buy the latest model. What is more, they are a constant distraction, as they encourage people to spend hours checking social networking sites when they could be doing something more useful. But perhaps the most significant downside is for working people. On the one hand, smartphones offer great convenience, but they also mean that employees can be contacted by their boss or by customers at any time, even while they are on holiday.</p>
+          <div class="gap-slot" id="preview-gap2">[GAP 2: CONCLUSION]</div>
+        </div>
+
+        <p style="font-weight: 600; margin: 0 0 10px;">Select the best introductory paragraph (GAP 1) and the best concluding paragraph (GAP 2) for the essay.</p>
+
+        <div class="question-block">
+          <div class="question-stem">Introductions (GAP 1):</div>
+          <div class="options-group">
+            <label class="option-label">
+              <input type="radio" name="s1_gap1" value="Introduction 1" />
+              <span><strong>Introduction 1:</strong> Smartphones dominate the field of personal communications and nowadays virtually everyone owns one. They have many clear benefits, but do they really make our lives better?</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s1_gap1" value="Introduction 2" />
+              <span><strong>Introduction 2:</strong> Smartphones clearly have important advantages and disadvantages. In this essay, I am first going to analyse the advantages of this technology and then I will outline some important disadvantages, before finally drawing my conclusions.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s1_gap1" value="Introduction 3" />
+              <span><strong>Introduction 3:</strong> Can you imagine life without your smartphone? Probably not, as this fantastic technology has become such a crucial tool for our work and social lives. So how did we manage before smartphones were invented?</span>
+            </label>
+          </div>
+          <div class="feedback-msg" id="fb-s1-1"></div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-stem">Conclusions (GAP 2):</div>
+          <div class="options-group">
+            <label class="option-label">
+              <input type="radio" name="s1_gap2" value="Conclusion 1" />
+              <span><strong>Conclusion 1:</strong> To sum up, smartphones have both advantages and disadvantages, but all things considered, I believe that their influence is mostly beneficial - after all, we could not live without them.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s1_gap2" value="Conclusion 2" />
+              <span><strong>Conclusion 2:</strong> In conclusion, smartphones have improved our lives considerably in my view, especially if you want to use the internet. They are very useful, for example, if you are in a shop and you decide to buy something online instead.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s1_gap2" value="Conclusion 3" />
+              <span><strong>Conclusion 3:</strong> On the whole, smartphones are a wonderful tool, but they have both pros and cons and they have to be used wisely. It is very important that we control them, and not the other way round.</span>
+            </label>
+          </div>
+          <div class="feedback-msg" id="fb-s1-2"></div>
+        </div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn-check" id="check-s1">Check Answers</button>
+          <button type="button" class="btn-reset" id="reset-s1">Try Again</button>
+          <span class="score-badge" id="score-s1">Task Score: — / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: USEFUL LANGUAGE -->
+    <section id="panel-s2" class="tab-panel" role="tabpanel">
+      <div class="listening-pane">
+        <h2>2. Useful Language</h2>
+        <p class="instructions">Complete both exercises below using drag-and-drop (or click a word, then click a slot). Each word is used only once within its exercise.</p>
+      </div>
+
+      <div class="questions-container" id="q-container-s2">
+        <h3 class="section-subhead" style="margin-top: 0;">Part A: Model Essay &amp; Core Expressions (1–12)</h3>
+        <div class="reference-box">
+          <h3>Target Words — Part A</h3>
+          <div class="vocab-chips" id="s2a-word-chips">
+            <span class="chip" data-word="whole">whole</span>
+            <span class="chip" data-word="all">all</span>
+            <span class="chip" data-word="considered">considered</span>
+            <span class="chip" data-word="drawback">drawback</span>
+            <span class="chip" data-word="favour">favour</span>
+            <span class="chip" data-word="downside">downside</span>
+            <span class="chip" data-word="balance">balance</span>
+            <span class="chip" data-word="only">only</span>
+            <span class="chip" data-word="importantly">importantly</span>
+            <span class="chip" data-word="more">more</span>
+            <span class="chip" data-word="addition">addition</span>
+            <span class="chip" data-word="benefit">benefit</span>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Category &amp; Functional Focus</th>
+              <th>Expressions (1–12)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cat-col">Expressing the main points in an argument</td>
+              <td>
+                <div class="expr-row">
+                  <span>&bull; The greatest <strong>(1)</strong> <span class="drop-slot s2a-drop" data-gap="1" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> is that...</span>
+                  <span class="feedback-msg" id="fb-s2a-1"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; First and most <strong>(2)</strong> <span class="drop-slot s2a-drop" data-gap="2" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span>, smartphones give us an incredible amount of information.</span>
+                  <span class="feedback-msg" id="fb-s2a-2"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; One <strong>(3)</strong> <span class="drop-slot s2a-drop" data-gap="3" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> of smartphones is the cost...</span>
+                  <span class="feedback-msg" id="fb-s2a-3"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; Another significant <strong>(4)</strong> <span class="drop-slot s2a-drop" data-gap="4" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> to smartphones is that employees can always be contacted.</span>
+                  <span class="feedback-msg" id="fb-s2a-4"></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cat-col">Adding supporting information or related arguments</td>
+              <td>
+                <div class="expr-row">
+                  <span>&bull; In <strong>(5)</strong> <span class="drop-slot s2a-drop" data-gap="5" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span>, they allow us to live our lives spontaneously.</span>
+                  <span class="feedback-msg" id="fb-s2a-5"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; What is <strong>(6)</strong> <span class="drop-slot s2a-drop" data-gap="6" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span>...</span>
+                  <span class="feedback-msg" id="fb-s2a-6"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; Not <strong>(7)</strong> <span class="drop-slot s2a-drop" data-gap="7" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> that, but...</span>
+                  <span class="feedback-msg" id="fb-s2a-7"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; Another point in <strong>(8)</strong> <span class="drop-slot s2a-drop" data-gap="8" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> of...</span>
+                  <span class="feedback-msg" id="fb-s2a-8"></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cat-col">Weighing up arguments</td>
+              <td>
+                <div class="expr-row">
+                  <span>&bull; On the <strong>(9)</strong> <span class="drop-slot s2a-drop" data-gap="9" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span>, smartphones have both pros and cons.</span>
+                  <span class="feedback-msg" id="fb-s2a-9"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; On <strong>(10)</strong> <span class="drop-slot s2a-drop" data-gap="10" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span>...</span>
+                  <span class="feedback-msg" id="fb-s2a-10"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; <strong>(11)</strong> <span class="drop-slot s2a-drop" data-gap="11" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> in all...</span>
+                  <span class="feedback-msg" id="fb-s2a-11"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; All things <strong>(12)</strong> <span class="drop-slot s2a-drop" data-gap="12" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span>...</span>
+                  <span class="feedback-msg" id="fb-s2a-12"></span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="section-subhead">Part B: C1 Argumentative Expressions (1–16)</h3>
+        <div class="reference-box">
+          <h3>Target Words — Part B</h3>
+          <div class="vocab-chips" id="s2b-word-chips">
+            <span class="chip" data-word="view">view</span>
+            <span class="chip" data-word="case">case</span>
+            <span class="chip" data-word="dispute">dispute</span>
+            <span class="chip" data-word="evidence">evidence</span>
+            <span class="chip" data-word="widely">widely</span>
+            <span class="chip" data-word="doubt">doubt</span>
+            <span class="chip" data-word="argue">argue</span>
+            <span class="chip" data-word="claimed">claimed</span>
+            <span class="chip" data-word="would">would</span>
+            <span class="chip" data-word="surely">surely</span>
+            <span class="chip" data-word="opponents">opponents</span>
+            <span class="chip" data-word="say">say</span>
+            <span class="chip" data-word="personally">personally</span>
+            <span class="chip" data-word="whether">whether</span>
+            <span class="chip" data-word="true">true</span>
+            <span class="chip" data-word="agreed">agreed</span>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Expressions (1–16)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cat-col">A commonly-held view</td>
+              <td>
+                <div class="expr-row">
+                  <span>&bull; It is often <strong>(1)</strong> <span class="drop-slot s2b-drop" data-gap="1" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> that...</span>
+                  <span class="feedback-msg" id="fb-s2b-1"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; It is <strong>(2)</strong> <span class="drop-slot s2b-drop" data-gap="2" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> believed that...</span>
+                  <span class="feedback-msg" id="fb-s2b-2"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; It is probably true to <strong>(3)</strong> <span class="drop-slot s2b-drop" data-gap="3" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> that...</span>
+                  <span class="feedback-msg" id="fb-s2b-3"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; It is generally <strong>(4)</strong> <span class="drop-slot s2b-drop" data-gap="4" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> that...</span>
+                  <span class="feedback-msg" id="fb-s2b-4"></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cat-col">A personal opinion</td>
+              <td>
+                <div class="expr-row">
+                  <span>&bull; It is my <strong>(5)</strong> <span class="drop-slot s2b-drop" data-gap="5" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> that...</span>
+                  <span class="feedback-msg" id="fb-s2b-5"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; I <strong>(6)</strong> <span class="drop-slot s2b-drop" data-gap="6" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> believe that...</span>
+                  <span class="feedback-msg" id="fb-s2b-6"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; I <strong>(7)</strong> <span class="drop-slot s2b-drop" data-gap="7" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> argue that...</span>
+                  <span class="feedback-msg" id="fb-s2b-7"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; I personally would question <strong>(8)</strong> <span class="drop-slot s2b-drop" data-gap="8" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span>...</span>
+                  <span class="feedback-msg" id="fb-s2b-8"></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cat-col">A strong claim</td>
+              <td>
+                <div class="expr-row">
+                  <span>&bull; All the <strong>(9)</strong> <span class="drop-slot s2b-drop" data-gap="9" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> suggests that...</span>
+                  <span class="feedback-msg" id="fb-s2b-9"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; It is simply not the <strong>(10)</strong> <span class="drop-slot s2b-drop" data-gap="10" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> that...</span>
+                  <span class="feedback-msg" id="fb-s2b-10"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; There can be no <strong>(11)</strong> <span class="drop-slot s2b-drop" data-gap="11" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> that...</span>
+                  <span class="feedback-msg" id="fb-s2b-11"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; No one would <strong>(12)</strong> <span class="drop-slot s2b-drop" data-gap="12" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> the fact that...</span>
+                  <span class="feedback-msg" id="fb-s2b-12"></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cat-col">Arguing against a viewpoint</td>
+              <td>
+                <div class="expr-row">
+                  <span>&bull; There are those who <strong>(13)</strong> <span class="drop-slot s2b-drop" data-gap="13" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> that...</span>
+                  <span class="feedback-msg" id="fb-s2b-13"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; It is <strong>(14)</strong> <span class="drop-slot s2b-drop" data-gap="14" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> that...</span>
+                  <span class="feedback-msg" id="fb-s2b-14"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; <strong>(15)</strong> <span class="drop-slot s2b-drop" data-gap="15" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span> of modern technology argue that...</span>
+                  <span class="feedback-msg" id="fb-s2b-15"></span>
+                </div>
+                <div class="expr-row">
+                  <span>&bull; Advocates of modern technology claim that (...), but <strong>(16)</strong> <span class="drop-slot s2b-drop" data-gap="16" role="button" tabindex="0"><span class="slot-placeholder">drop word</span></span>...</span>
+                  <span class="feedback-msg" id="fb-s2b-16"></span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="actions-bar">
+          <button type="button" class="btn-check" id="check-s2">Check Answers</button>
+          <button type="button" class="btn-reset" id="reset-s2">Try Again</button>
+          <span class="score-badge" id="score-s2">Task Score: — / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WRITING TASK -->
+    <section id="panel-s3" class="tab-panel" role="tabpanel">
+      <div class="listening-pane">
+        <h2>3. Writing Task &amp; Structure</h2>
+        <p class="instructions">Choose one of the essay titles below, brainstorm three main arguments for each side with a partner, and write a pros and cons essay (210–240 words).</p>
+      </div>
+
+      <div class="questions-container" id="q-container-s3">
+        <div class="question-block">
+          <div class="question-stem">Essay Titles — Choose one of the topics below (210–240 words):</div>
+          <div class="options-group">
+            <label class="option-label">
+              <input type="radio" name="s3_topic" value="1" />
+              <span><strong>1.</strong> Dating apps have changed romantic relationships for better or worse.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s3_topic" value="2" />
+              <span><strong>2.</strong> Technology strengthens modern relationships more than it weakens them.</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="s3_topic" value="3" />
+              <span><strong>3.</strong> Technology has blurred the line between private and public life in relationships.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-stem">Required Essay Structure (210–240 words):</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Paragraph</th>
+                <th>Required Elements</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cat-col">Paragraph 1: Introduction</td>
+                <td>
+                  <ul class="guidelines-list">
+                    <li>Introductory statement</li>
+                    <li>Supporting statement</li>
+                    <li>Controversial question</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="cat-col">Paragraph 2</td>
+                <td>
+                  <ul class="guidelines-list">
+                    <li>Main opinion</li>
+                    <li>Arguments (two/three ideas)</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="cat-col">Paragraph 3</td>
+                <td>
+                  <ul class="guidelines-list">
+                    <li>Counter-argument</li>
+                    <li>Supporting or refuting counter-argument (two/three ideas)</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="cat-col">Paragraph 4: Conclusion</td>
+                <td>
+                  <ul class="guidelines-list">
+                    <li>Conclusion</li>
+                    <li>Supporting statement</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="writing-workspace" id="writing-workspace">
+          <div class="writing-editor-pane">
+            <label class="field-label" for="s3-title">Essay Title</label>
+            <input type="text" id="s3-title" class="text-input" placeholder="Enter your chosen essay title..." />
+
+            <label class="field-label" for="s3-body">Your Pros and Cons Essay (210–240 words)</label>
+            <textarea id="s3-body" class="textarea-input" placeholder="Write Paragraphs 1–4 here..."></textarea>
+
+            <div class="counter-row">
+              <span>Word count: <strong id="s3-wc">0</strong></span>
+              <span class="wc-status" id="s3-wc-status">Target: 210–240 words</span>
+            </div>
+
+            <div class="actions-bar">
+              <button type="button" class="btn-download" id="download-writing-btn">Download Copy (.txt)</button>
+              <button type="button" class="btn-reset" id="clear-writing-btn">Clear Draft</button>
+            </div>
+          </div>
+
+          <aside class="vocab-checklist-pane" aria-label="Live Vocabulary Checklist">
+            <div class="vocab-checklist-header">
+              <h3>Useful Language Checklist</h3>
+              <span class="vocab-tick-counter" id="s3-vocab-counter">0 / 12</span>
+            </div>
+            <p class="vocab-checklist-sub">Expressions ticked automatically as you write.</p>
+            <div class="vocab-live-list" id="s3-vocab-live-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RESULTS PANEL -->
+    <section id="panel-results" class="tab-panel" role="tabpanel">
+      <div class="results-card">
+        <h2>Results Panel</h2>
+        <p class="instructions">Your provisional average is calculated across completed tasks only. A final average of 6.5 or higher is required to pass.</p>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">Average Score</div>
+            <div class="stat-value" id="avg-score">&mdash; / 10</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Completed</div>
+            <div class="stat-value" id="completed-count">0 / 2</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value" id="pending-count">2 / 2</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Status</div>
+            <div style="margin-top: 6px;"><span id="overall-status" class="status-badge status-provisional">PROVISIONAL</span></div>
+          </div>
+        </div>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Status</th>
+              <th>Score (/ 10)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Example (Introduction &amp; Conclusion)</td>
+              <td id="row-status-s1">Pending</td>
+              <td id="row-score-s1">&mdash;</td>
+            </tr>
+            <tr>
+              <td>2. Useful Language (Parts A &amp; B)</td>
+              <td id="row-status-s2">Pending</td>
+              <td id="row-score-s2">&mdash;</td>
+            </tr>
+            <tr>
+              <td>3. Writing Task (210–240 words)</td>
+              <td>Open Writing Task</td>
+              <td>Self / Teacher Assessed</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="student-receipt-box" id="student-receipt-panel">
+          <h4>Student Submission Receipt</h4>
+          <div class="student-fields-grid">
+            <div class="student-field-group">
+              <label for="student-name-input">Student Full Name</label>
+              <input type="text" id="student-name-input" placeholder="e.g. Blanca Climent Domínguez" oninput="syncPrintReceipt()">
+            </div>
+            <div class="student-field-group">
+              <label for="student-group-input">Group / Class (Optional)</label>
+              <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="syncPrintReceipt()">
+            </div>
+          </div>
+
+          <div class="receipt-summary-grid">
+            <div class="receipt-item">
+              <span>Student</span>
+              <strong id="rec-student-name">Not specified</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Group</span>
+              <strong id="rec-student-group">&mdash;</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Task 1 / Task 2 / Essay Words</span>
+              <strong id="rec-tasks-breakdown">&mdash; / &mdash; / 0 w</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Average &amp; Status</span>
+              <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Date &amp; Time</span>
+              <strong id="rec-timestamp">&mdash;</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+window.taskScores = { s1: null, s2: null };
+
+const S1_KEY = { "1": "Introduction 1", "2": "Conclusion 3" };
+
+const S2A_KEY = {
+  "1": "benefit",
+  "2": "importantly",
+  "3": "drawback",
+  "4": "downside",
+  "5": "addition",
+  "6": "more",
+  "7": "only",
+  "8": "favour",
+  "9": "whole",
+  "10": "balance",
+  "11": "all",
+  "12": "considered"
+};
+
+const S2B_KEY = {
+  "1": "claimed",
+  "2": "widely",
+  "3": "say",
+  "4": "agreed",
+  "5": "view",
+  "6": "personally",
+  "7": "would",
+  "8": "whether",
+  "9": "evidence",
+  "10": "case",
+  "11": "doubt",
+  "12": "dispute",
+  "13": "argue",
+  "14": "true",
+  "15": "opponents",
+  "16": "surely"
+};
+
+const GAP1_PREVIEW = {
+  "Introduction 1": "Smartphones dominate the field of personal communications and nowadays virtually everyone owns one. They have many clear benefits, but do they really make our lives better?",
+  "Introduction 2": "Smartphones clearly have important advantages and disadvantages. In this essay, I am first going to analyse the advantages of this technology and then I will outline some important disadvantages, before finally drawing my conclusions.",
+  "Introduction 3": "Can you imagine life without your smartphone? Probably not, as this fantastic technology has become such a crucial tool for our work and social lives. So how did we manage before smartphones were invented?"
+};
+
+const GAP2_PREVIEW = {
+  "Conclusion 1": "To sum up, smartphones have both advantages and disadvantages, but all things considered, I believe that their influence is mostly beneficial - after all, we could not live without them.",
+  "Conclusion 2": "In conclusion, smartphones have improved our lives considerably in my view, especially if you want to use the internet. They are very useful, for example, if you are in a shop and you decide to buy something online instead.",
+  "Conclusion 3": "On the whole, smartphones are a wonderful tool, but they have both pros and cons and they have to be used wisely. It is very important that we control them, and not the other way round."
+};
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    const targetId = btn.getAttribute('data-tab');
+    document.getElementById(targetId).classList.add('active');
+    updateResultsPanel();
+  });
+});
+
+let selectedChip = null;
+
+function renderSlot(slot) {
+  const word = slot.getAttribute('data-value') || '';
+  if (word) {
+    slot.classList.add('filled');
+    slot.innerHTML = '<span class="slot-word">' + word + '</span><button type="button" class="clear-word" title="Remove word" aria-label="Remove word">&times;</button>';
+    const clearBtn = slot.querySelector('.clear-word');
+    clearBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      slot.removeAttribute('data-value');
+      renderSlot(slot);
+      updateGroupChips(slot.classList.contains('s2a-drop') ? 's2a' : 's2b');
+    });
+  } else {
+    slot.classList.remove('filled');
+    slot.innerHTML = '<span class="slot-placeholder">drop word</span>';
+  }
+}
+
+function updateGroupChips(group) {
+  const selector = group === 's2a' ? '.s2a-drop' : '.s2b-drop';
+  const chipsSelector = group === 's2a' ? '#s2a-word-chips .chip' : '#s2b-word-chips .chip';
+  const used = new Set();
+  document.querySelectorAll(selector).forEach(slot => {
+    const val = slot.getAttribute('data-value');
+    if (val) used.add(val);
+  });
+  document.querySelectorAll(chipsSelector).forEach(chip => {
+    chip.classList.toggle('used', used.has(chip.getAttribute('data-word')));
+  });
+}
+
+function assignWordToSlot(group, word, targetSlot) {
+  if (!word || !targetSlot) return;
+  const selector = group === 's2a' ? '.s2a-drop' : '.s2b-drop';
+  const previousWord = targetSlot.getAttribute('data-value') || '';
+
+  document.querySelectorAll(selector).forEach(other => {
+    if (other !== targetSlot && other.getAttribute('data-value') === word) {
+      if (previousWord) {
+        other.setAttribute('data-value', previousWord);
+      } else {
+        other.removeAttribute('data-value');
+      }
+      renderSlot(other);
+    }
+  });
+
+  targetSlot.setAttribute('data-value', word);
+  renderSlot(targetSlot);
+  selectedChip = null;
+  document.querySelectorAll('#panel-s2 .chip').forEach(c => c.classList.remove('selected-chip'));
+  updateGroupChips(group);
+}
+
+function setupGroupDragAndDrop(group) {
+  const chipsContainerId = group === 's2a' ? 's2a-word-chips' : 's2b-word-chips';
+  const dropSelector = group === 's2a' ? '.s2a-drop' : '.s2b-drop';
+
+  document.querySelectorAll('#' + chipsContainerId + ' .chip').forEach(chip => {
+    const word = chip.getAttribute('data-word');
+    chip.setAttribute('draggable', 'true');
+
+    chip.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ group, word }));
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    chip.addEventListener('click', () => {
+      if (selectedChip && selectedChip.group === group && selectedChip.word === word) {
+        selectedChip = null;
+        chip.classList.remove('selected-chip');
+      } else {
+        selectedChip = { group, word };
+        document.querySelectorAll('#panel-s2 .chip').forEach(c => c.classList.remove('selected-chip'));
+        chip.classList.add('selected-chip');
+      }
+    });
+  });
+
+  document.querySelectorAll(dropSelector).forEach(slot => {
+    renderSlot(slot);
+
+    slot.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      slot.classList.add('drag-over');
+    });
+
+    slot.addEventListener('dragleave', () => {
+      slot.classList.remove('drag-over');
+    });
+
+    slot.addEventListener('drop', (e) => {
+      e.preventDefault();
+      slot.classList.remove('drag-over');
+      let payload = null;
+      try {
+        payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+      } catch (_) {}
+      if (payload && payload.group === group && payload.word) {
+        assignWordToSlot(group, payload.word, slot);
+      } else if (selectedChip && selectedChip.group === group) {
+        assignWordToSlot(group, selectedChip.word, slot);
+      }
+    });
+
+    slot.addEventListener('click', () => {
+      if (selectedChip && selectedChip.group === group) {
+        assignWordToSlot(group, selectedChip.word, slot);
+      }
+    });
+  });
+}
+
+function updateS1Preview() {
+  const g1 = document.querySelector('input[name="s1_gap1"]:checked');
+  const g2 = document.querySelector('input[name="s1_gap2"]:checked');
+  const el1 = document.getElementById('preview-gap1');
+  const el2 = document.getElementById('preview-gap2');
+
+  if (g1 && GAP1_PREVIEW[g1.value]) {
+    el1.textContent = GAP1_PREVIEW[g1.value];
+    el1.classList.add('filled');
+  } else {
+    el1.textContent = '[GAP 1: INTRODUCTION]';
+    el1.classList.remove('filled');
+  }
+
+  if (g2 && GAP2_PREVIEW[g2.value]) {
+    el2.textContent = GAP2_PREVIEW[g2.value];
+    el2.classList.add('filled');
+  } else {
+    el2.textContent = '[GAP 2: CONCLUSION]';
+    el2.classList.remove('filled');
+  }
+}
+
+function getEssayWordCount() {
+  const titleVal = (document.getElementById('s3-title')?.value || '').trim();
+  const bodyVal = (document.getElementById('s3-body')?.value || '').trim();
+  const combined = (titleVal + ' ' + bodyVal).trim();
+  return combined ? combined.split(/\s+/).filter(Boolean).length : 0;
+}
+
+function updateWordCount() {
+  const count = getEssayWordCount();
+  document.getElementById('s3-wc').textContent = count;
+
+  const badge = document.getElementById('s3-wc-status');
+  badge.className = 'wc-status';
+  if (count === 0) {
+    badge.textContent = 'Target: 210–240 words';
+  } else if (count >= 210 && count <= 240) {
+    badge.textContent = 'On target (210–240)';
+    badge.classList.add('ok');
+  } else if (count < 210) {
+    badge.textContent = (210 - count) + ' words below 210';
+    badge.classList.add('warn');
+  } else {
+    badge.textContent = (count - 240) + ' words above 240';
+    badge.classList.add('warn');
+  }
+}
+
+function syncPrintReceipt() {
+  const keys = ['s1', 's2'];
+  const completedVals = [];
+  let completedCount = 0;
+
+  keys.forEach(k => {
+    const val = window.taskScores[k];
+    if (val !== null && val !== undefined) {
+      completedCount += 1;
+      completedVals.push(val);
+    }
+  });
+
+  const avg = completedVals.length > 0
+    ? completedVals.reduce((a, b) => a + b, 0) / completedVals.length
+    : 0;
+
+  let statusLabel = 'PROVISIONAL';
+  if (completedCount === 2) {
+    statusLabel = avg >= 6.5 ? 'PASSED' : 'NOT PASSED';
+  }
+
+  const nameInput = document.getElementById('student-name-input');
+  const groupInput = document.getElementById('student-group-input');
+  const studentName = nameInput ? nameInput.value.trim() : '';
+  const studentGroup = groupInput ? groupInput.value.trim() : '';
+  const wc = getEssayWordCount();
+
+  const fmtScore = s => (s !== null && s !== undefined ? s.toFixed(1) : '—');
+  const breakdownStr = `${fmtScore(window.taskScores.s1)} / ${fmtScore(window.taskScores.s2)} / ${wc} w`;
+
+  const recNameEl = document.getElementById('rec-student-name');
+  const recGroupEl = document.getElementById('rec-student-group');
+  const recTasksEl = document.getElementById('rec-tasks-breakdown');
+  const recAvgStatusEl = document.getElementById('rec-avg-status');
+  const recTimeEl = document.getElementById('rec-timestamp');
+
+  if (recNameEl) recNameEl.textContent = studentName || 'Not specified';
+  if (recGroupEl) recGroupEl.textContent = studentGroup || '—';
+  if (recTasksEl) recTasksEl.textContent = breakdownStr;
+  if (recAvgStatusEl) {
+    recAvgStatusEl.textContent = completedVals.length > 0
+      ? `${avg.toFixed(1)} / 10 (${statusLabel})`
+      : '0.0 / 10 (PROVISIONAL)';
+  }
+  if (recTimeEl) {
+    if (completedVals.length > 0 || studentName || wc > 0) {
+      recTimeEl.textContent = new Date().toLocaleString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    } else {
+      recTimeEl.textContent = '—';
+    }
+  }
+}
+
+function exportWorkshopPDF() {
+  updateResultsPanel();
+  syncPrintReceipt();
+
+  const dateEl = document.getElementById('pdf-export-date');
+  if (dateEl) {
+    const now = new Date();
+    dateEl.textContent = 'Exported: ' + now.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+  }
+
+  // Create temporary print copies of editable text fields so the PDF
+  // contains the student's actual essay rather than an empty form control.
+  const temporaryNodes = [];
+  const addPrintCopy = (source, label) => {
+    if (!source) return;
+    const copy = document.createElement('div');
+    copy.className = 'print-answer';
+    copy.setAttribute('data-print-copy', 'true');
+    copy.textContent = source.value.trim() || 'No answer provided.';
+    if (label) copy.setAttribute('aria-label', label);
+    source.insertAdjacentElement('afterend', copy);
+    temporaryNodes.push(copy);
+  };
+
+  addPrintCopy(document.getElementById('s3-title'), 'Essay title');
+  addPrintCopy(document.getElementById('s3-body'), 'Student essay');
+
+  // Refresh the receipt immediately before opening the print dialog.
+  syncPrintReceipt();
+
+  const cleanup = () => {
+    temporaryNodes.forEach(node => node.remove());
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  window.print();
+  // Fallback for browsers that do not reliably fire afterprint.
+  setTimeout(cleanup, 2000);
+}
+
+function updateResultsPanel() {
+  const keys = ['s1', 's2'];
+  const completedVals = [];
+  let completedCount = 0;
+
+  keys.forEach(k => {
+    const val = window.taskScores[k];
+    const statusEl = document.getElementById('row-status-' + k);
+    const scoreEl = document.getElementById('row-score-' + k);
+    if (val === null || val === undefined) {
+      statusEl.textContent = 'Pending';
+      scoreEl.textContent = '—';
+    } else {
+      completedCount += 1;
+      completedVals.push(val);
+      statusEl.textContent = 'Completed';
+      scoreEl.textContent = val.toFixed(1) + ' / 10';
+    }
+  });
+
+  const pendingCount = 2 - completedCount;
+  document.getElementById('completed-count').textContent = completedCount + ' / 2';
+  document.getElementById('pending-count').textContent = pendingCount + ' / 2';
+
+  const avgEl = document.getElementById('avg-score');
+  const statusBadge = document.getElementById('overall-status');
+  statusBadge.className = 'status-badge';
+
+  const headerReadout = document.getElementById('header-avg-readout');
+  const headerFill = document.getElementById('header-progress-fill');
+  const headerBar = document.getElementById('header-progress-bar');
+
+  if (completedVals.length === 0) {
+    avgEl.textContent = '— / 10';
+    statusBadge.textContent = 'PROVISIONAL';
+    statusBadge.classList.add('status-provisional');
+    if (headerReadout) headerReadout.textContent = '0.0 / 10 (Provisional)';
+    if (headerFill) {
+      headerFill.style.width = '0%';
+      headerFill.style.backgroundColor = '#f0ccb5';
+    }
+    if (headerBar) headerBar.setAttribute('aria-valuenow', '0');
+  } else {
+    const avg = completedVals.reduce((a, b) => a + b, 0) / completedVals.length;
+    avgEl.textContent = avg.toFixed(2) + ' / 10';
+    const pct = Math.max(0, Math.min(100, (avg / 10) * 100));
+    if (headerFill) headerFill.style.width = pct.toFixed(1) + '%';
+    if (headerBar) headerBar.setAttribute('aria-valuenow', avg.toFixed(1));
+
+    if (completedCount < 2) {
+      statusBadge.textContent = 'PROVISIONAL';
+      statusBadge.classList.add('status-provisional');
+      if (headerReadout) headerReadout.textContent = avg.toFixed(1) + ' / 10 (Provisional)';
+      if (headerFill) headerFill.style.backgroundColor = '#f0ccb5';
+    } else if (avg >= 6.5) {
+      statusBadge.textContent = 'PASSED';
+      statusBadge.classList.add('status-passed');
+      if (headerReadout) headerReadout.textContent = avg.toFixed(1) + ' / 10 (Passed)';
+      if (headerFill) headerFill.style.backgroundColor = '#86efac';
+    } else {
+      statusBadge.textContent = 'NOT PASSED';
+      statusBadge.classList.add('status-failed');
+      if (headerReadout) headerReadout.textContent = avg.toFixed(1) + ' / 10 (Not Passed)';
+      if (headerFill) headerFill.style.backgroundColor = '#fca5a5';
+    }
+  }
+  syncPrintReceipt();
+}
+
+document.querySelectorAll('input[name="s1_gap1"], input[name="s1_gap2"]').forEach(r => {
+  r.addEventListener('change', updateS1Preview);
+});
+
+document.getElementById('check-s1').addEventListener('click', () => {
+  let correct = 0;
+  const total = Object.keys(S1_KEY).length;
+  Object.keys(S1_KEY).forEach(q => {
+    const name = q === '1' ? 's1_gap1' : 's1_gap2';
+    const sel = document.querySelector('input[name="' + name + '"]:checked');
+    const fb = document.getElementById('fb-s1-' + q);
+    fb.className = 'feedback-msg';
+    if (sel && sel.value === S1_KEY[q]) {
+      correct++;
+      fb.textContent = '✓ Correct!';
+      fb.classList.add('correct');
+    } else {
+      fb.textContent = '✗ Incorrect (Correct answer: ' + S1_KEY[q] + ')';
+      fb.classList.add('incorrect');
+    }
+  });
+  const score10 = (correct / total) * 10;
+  window.taskScores.s1 = score10;
+  document.getElementById('score-s1').textContent = 'Task Score: ' + score10.toFixed(1) + ' / 10';
+  updateResultsPanel();
+});
+
+document.getElementById('reset-s1').addEventListener('click', () => {
+  document.querySelectorAll('input[name="s1_gap1"], input[name="s1_gap2"]').forEach(r => { r.checked = false; });
+  ['1', '2'].forEach(q => {
+    const fb = document.getElementById('fb-s1-' + q);
+    fb.textContent = '';
+    fb.className = 'feedback-msg';
+  });
+  window.taskScores.s1 = null;
+  document.getElementById('score-s1').textContent = 'Task Score: — / 10';
+  updateS1Preview();
+  updateResultsPanel();
+});
+
+document.getElementById('check-s2').addEventListener('click', () => {
+  let correct = 0;
+  const totalA = Object.keys(S2A_KEY).length;
+  const totalB = Object.keys(S2B_KEY).length;
+
+  Object.keys(S2A_KEY).forEach(k => {
+    const slot = document.querySelector('.s2a-drop[data-gap="' + k + '"]');
+    const val = slot ? (slot.getAttribute('data-value') || '') : '';
+    const fb = document.getElementById('fb-s2a-' + k);
+    fb.className = 'feedback-msg';
+    if (val === S2A_KEY[k]) {
+      correct++;
+      fb.textContent = '✓ Correct!';
+      fb.classList.add('correct');
+    } else {
+      fb.textContent = '✗ Incorrect (' + S2A_KEY[k] + ')';
+      fb.classList.add('incorrect');
+    }
+  });
+
+  Object.keys(S2B_KEY).forEach(k => {
+    const slot = document.querySelector('.s2b-drop[data-gap="' + k + '"]');
+    const val = slot ? (slot.getAttribute('data-value') || '') : '';
+    const fb = document.getElementById('fb-s2b-' + k);
+    fb.className = 'feedback-msg';
+    if (val === S2B_KEY[k]) {
+      correct++;
+      fb.textContent = '✓ Correct!';
+      fb.classList.add('correct');
+    } else {
+      fb.textContent = '✗ Incorrect (' + S2B_KEY[k] + ')';
+      fb.classList.add('incorrect');
+    }
+  });
+
+  const score10 = (correct / (totalA + totalB)) * 10;
+  window.taskScores.s2 = score10;
+  document.getElementById('score-s2').textContent = 'Task Score: ' + score10.toFixed(1) + ' / 10';
+  updateResultsPanel();
+});
+
+document.getElementById('reset-s2').addEventListener('click', () => {
+  selectedChip = null;
+  document.querySelectorAll('#panel-s2 .chip').forEach(c => c.classList.remove('selected-chip'));
+  document.querySelectorAll('.s2a-drop, .s2b-drop').forEach(slot => {
+    slot.removeAttribute('data-value');
+    renderSlot(slot);
+  });
+  Object.keys(S2A_KEY).forEach(k => {
+    const fb = document.getElementById('fb-s2a-' + k);
+    fb.textContent = '';
+    fb.className = 'feedback-msg';
+  });
+  Object.keys(S2B_KEY).forEach(k => {
+    const fb = document.getElementById('fb-s2b-' + k);
+    fb.textContent = '';
+    fb.className = 'feedback-msg';
+  });
+  window.taskScores.s2 = null;
+  document.getElementById('score-s2').textContent = 'Task Score: — / 10';
+  updateGroupChips('s2a');
+  updateGroupChips('s2b');
+  updateResultsPanel();
+});
+
+const WRITING_CHECKLIST_ITEMS = [
+  { id: "benefit", label: "greatest benefit", patterns: [/\bbenefits?\b/i] },
+  { id: "drawback", label: "drawback / downside", patterns: [/\bdrawbacks?\b/i, /\bdownsides?\b/i] },
+  { id: "addition", label: "in addition", patterns: [/\bin addition\b/i] },
+  { id: "what-is-more", label: "what is more", patterns: [/\bwhat is more\b/i] },
+  { id: "on-the-whole", label: "on the whole", patterns: [/\bon the whole\b/i] },
+  { id: "on-balance", label: "on balance", patterns: [/\bon balance\b/i] },
+  { id: "all-things-considered", label: "all things considered", patterns: [/\ball things considered\b/i] },
+  { id: "widely-believed", label: "widely believed", patterns: [/\bwidely believed\b/i, /\bgenerally agreed\b/i] },
+  { id: "my-view", label: "it is my view", patterns: [/\bmy view\b/i, /\bpersonally\b/i] },
+  { id: "evidence", label: "all the evidence", patterns: [/\bevidence\b/i] },
+  { id: "no-doubt", label: "no doubt", patterns: [/\bno doubt\b/i, /\bdispute\b/i] },
+  { id: "opponents", label: "opponents / advocates", patterns: [/\bopponents?\b/i, /\badvocates?\b/i] }
+];
+
+function renderLiveVocabChecklist() {
+  const listEl = document.getElementById('s3-vocab-live-list');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  WRITING_CHECKLIST_ITEMS.forEach(item => {
+    const badge = document.createElement('span');
+    badge.className = 'vocab-live-item';
+    badge.id = 'live-vocab-' + item.id;
+    badge.innerHTML = '<span class="tick-icon">✓</span><span>' + item.label + '</span>';
+    listEl.appendChild(badge);
+  });
+}
+
+function updateLiveVocabTicks(text) {
+  let checkedCount = 0;
+  WRITING_CHECKLIST_ITEMS.forEach(item => {
+    const matched = item.patterns.some(rx => rx.test(text));
+    const el = document.getElementById('live-vocab-' + item.id);
+    if (el) el.classList.toggle('checked', matched);
+    if (matched) checkedCount += 1;
+  });
+  const counterEl = document.getElementById('s3-vocab-counter');
+  if (counterEl) {
+    counterEl.textContent = checkedCount + ' / ' + WRITING_CHECKLIST_ITEMS.length;
+  }
+}
+
+function handleWritingInput() {
+  updateWordCount();
+  const titleVal = (document.getElementById('s3-title')?.value || '');
+  const bodyVal = (document.getElementById('s3-body')?.value || '');
+  updateLiveVocabTicks(titleVal + ' ' + bodyVal);
+  syncPrintReceipt();
+}
+
+function downloadWritingCopy() {
+  const topicInput = document.querySelector('input[name="s3_topic"]:checked');
+  const topicText = topicInput
+    ? topicInput.closest('label')?.innerText.trim() || ('Topic ' + topicInput.value)
+    : 'Not selected';
+  const titleVal = (document.getElementById('s3-title')?.value || '').trim();
+  const bodyVal = (document.getElementById('s3-body')?.value || '').trim();
+  const wordCount = getEssayWordCount();
+
+  const lines = [
+    'C1 WRITING ACTIVITY — PROS AND CONS ESSAY DRAFT',
+    'Topic: ' + topicText,
+    'Word Count: ' + wordCount + ' (Target: 210–240 words)',
+    '------------------------------------------------------------',
+    '',
+    titleVal ? titleVal.toUpperCase() : '[NO TITLE]',
+    '',
+    bodyVal || '[NO TEXT WRITTEN YET]'
+  ];
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeSlug = (titleVal || 'c1-pros-and-cons-essay')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'c1-pros-and-cons-essay';
+  a.href = url;
+  a.download = safeSlug + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function setupWritingWorkspace() {
+  renderLiveVocabChecklist();
+  const titleEl = document.getElementById('s3-title');
+  const bodyEl = document.getElementById('s3-body');
+  const dlBtn = document.getElementById('download-writing-btn');
+  const clearBtn = document.getElementById('clear-writing-btn');
+
+  if (titleEl) titleEl.addEventListener('input', handleWritingInput);
+  if (bodyEl) bodyEl.addEventListener('input', handleWritingInput);
+  if (dlBtn) dlBtn.addEventListener('click', downloadWritingCopy);
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      if (titleEl) titleEl.value = '';
+      if (bodyEl) bodyEl.value = '';
+      handleWritingInput();
+    });
+  }
+  handleWritingInput();
+}
+
+function initActivity() {
+  setupGroupDragAndDrop('s2a');
+  setupGroupDragAndDrop('s2b');
+  setupWritingWorkspace();
+  updateGroupChips('s2a');
+  updateGroupChips('s2b');
+  updateResultsPanel();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initActivity);
+} else {
+  initActivity();
+}
+  </script>
+</body>
+</html>
